@@ -44,7 +44,7 @@ const TIMER_SECONDS = 120;
 export default function AcrOnline() {
   // App background
   useEffect(() => {
-    document.body.style.background = "#B33A6B";
+    document.body.style.background = "#2369a9";
   }, []);
 
   // Core state
