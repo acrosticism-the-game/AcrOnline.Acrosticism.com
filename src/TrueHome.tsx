@@ -232,7 +232,7 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1fr",
+              gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
               gap: "16px",
             }}
           >
@@ -308,9 +308,9 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
                 marginBottom: 0,
               }}
             >
-              Acrosticism.com
+              Home
               <span style={subtitleStyle}>
-                Visit the Official Website
+                Go to Acrosticism.com
               </span>
             </a>
           </div>
