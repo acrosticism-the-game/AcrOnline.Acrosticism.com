@@ -202,6 +202,7 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
               transform: "translateX(-50%)",
             }}
           >
+          <h1 style={{ ...headingStyle, fontSize: "clamp(2rem, 6vw, 3.25rem)" }}>
             Words are Hard. Acrosticism isn’t.
           </h1>
 
