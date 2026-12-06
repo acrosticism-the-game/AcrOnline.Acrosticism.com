@@ -191,10 +191,8 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
         </>
       ) : (
         <>
-          <h1 style={headingStyle}>
-            Words are hard.
-            <br />
-            Acrosticism isn't.
+          <h1 style={{ ...headingStyle, fontSize: "clamp(2rem, 6vw, 3.25rem)" }}>
+            Words are Hard. Acrosticism isn’t.
           </h1>
 
           <p
