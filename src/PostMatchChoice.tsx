@@ -1,5 +1,6 @@
 import React from "react";
 import Header from "./Header";
+import { pink, white, cream, outlineSmall, headingStyle, subtextStyle, buttonStyle } from "./theme";
 
 type PostMatchChoiceProps = {
   isHost: boolean;
@@ -20,13 +21,13 @@ export default function PostMatchChoice({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
-          textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
         <Header />
-        <h2>Round complete! Waiting for the host to decide what's next...</h2>
+        <h2 style={subtextStyle}>Round complete! Waiting for the host to decide what's next...</h2>
       </div>
     );
   }
@@ -39,29 +40,21 @@ export default function PostMatchChoice({
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "30px" }}>
+      <h1 style={headingStyle}>
         Round Complete!
       </h1>
 
       <button
         onClick={onNewMatch}
         style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
+          ...buttonStyle,
+          background: pink,
         }}
       >
         New Round
@@ -70,15 +63,8 @@ export default function PostMatchChoice({
       <button
         onClick={onShowResults}
         style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
+          ...buttonStyle,
+          background: white,
         }}
       >
         Show Results Page

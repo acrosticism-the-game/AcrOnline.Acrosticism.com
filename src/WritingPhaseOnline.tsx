@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
 import { containsProfanity } from "./profanity";
+import { pink, white, cream, outlineSmall, subheadingStyle, subtextStyle, buttonStyle } from "./theme";
 
 const TIMER_SECONDS = 120;
 
@@ -179,8 +180,8 @@ export default function WritingPhaseOnline({
         error.message.includes("Not allowed")
           ? "Your session is out of date. Please leave and rejoin the game."
           : error.message.includes("Time is up")
-          ? "Time is up for this round."
-          : "Could not submit. Check your connection and tap Submit again."
+            ? "Time is up for this round."
+            : "Could not submit. Check your connection and tap Submit again."
       );
       submittingRef.current = false;
       return;
@@ -215,7 +216,8 @@ export default function WritingPhaseOnline({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
@@ -232,12 +234,11 @@ export default function WritingPhaseOnline({
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
           color: "#fff2cc",
-          textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
           minHeight: "100vh",
         }}
       >
         <Header />
-        <h2>Theme: {theme}</h2>
+        <h2 style={subheadingStyle}>Theme: {theme}</h2>
         {deadline !== null && (
           <div
             style={{
@@ -245,12 +246,14 @@ export default function WritingPhaseOnline({
               fontWeight: "bold",
               marginTop: "16px",
               color: timeLeft <= 30 ? "#ff4444" : timeLeft <= 60 ? "#ffaa00" : "#44cc44",
+              fontFamily: "Bangers, sans-serif",
+              letterSpacing: "0.03em",
             }}
           >
             {formatTime(timeLeft)}
           </div>
         )}
-        <p style={{ fontSize: "1.2rem", marginTop: "20px" }}>
+        <p style={{ ...subtextStyle, marginTop: "20px" }}>
           Players are acrosticizing...
         </p>
         <button
@@ -259,10 +262,11 @@ export default function WritingPhaseOnline({
             marginTop: "20px",
             padding: "10px 20px",
             borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            cursor: "pointer",
-            border: "none",
+            ...buttonStyle,
+            background: white,
+            maxWidth: "360px",
+            marginLeft: "auto",
+            marginRight: "auto",
           }}
         >
           Force Continue
@@ -279,12 +283,12 @@ export default function WritingPhaseOnline({
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
           color: "#fff2cc",
-          textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+
           minHeight: "100vh",
         }}
       >
         <Header />
-        <h2>Submitted! Waiting for other players...</h2>
+        <h2 style={subtextStyle}>Submitted! Waiting for other players...</h2>
       </div>
     );
   }
@@ -299,7 +303,7 @@ export default function WritingPhaseOnline({
         margin: "0 auto",
         fontFamily: "Nunito, sans-serif",
         color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+
         minHeight: "100vh",
       }}
     >
@@ -310,15 +314,16 @@ export default function WritingPhaseOnline({
           fontSize: "1.2rem",
           padding: "10px",
           borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+          background: white,
           fontWeight: "bold",
           color: "#000000",
+          textShadow: "none",
           textAlign: "center",
         }}
       >
         {theme}
       </div>
-      <p style={{ fontSize: "1.2rem", marginTop: "20px" }}>
+      <p style={{ ...subtextStyle, marginTop: "20px" }}>
         Players are acrosticizing their backronyms...
       </p>
 
@@ -327,6 +332,8 @@ export default function WritingPhaseOnline({
           fontSize: "2.5rem",
           fontWeight: "bold",
           color: timerColor,
+          fontFamily: "Bangers, sans-serif",
+          letterSpacing: "0.03em",
           marginBottom: "16px",
           textAlign: "center",
         }}
@@ -346,7 +353,8 @@ export default function WritingPhaseOnline({
               fontWeight: "bold",
               fontSize: "1.2rem",
               color: "#000000",
-              background: "linear-gradient(135deg, #ff7ee5, #7afcff)",
+              background: pink,
+              textShadow: "none",
               borderRadius: "6px",
               marginRight: "10px",
             }}
@@ -364,6 +372,7 @@ export default function WritingPhaseOnline({
               fontSize: "1rem",
               borderRadius: "6px",
               border: "1px solid #ccc",
+              textShadow: "none",
             }}
           />
         </div>
@@ -386,10 +395,9 @@ export default function WritingPhaseOnline({
           marginTop: "20px",
           padding: "10px 20px",
           borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          cursor: "pointer",
-          border: "none",
+          ...buttonStyle,
+          background: pink,
+          maxWidth: "360px",
           display: "block",
           marginLeft: "auto",
           marginRight: "auto",

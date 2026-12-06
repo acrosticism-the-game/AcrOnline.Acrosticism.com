@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
 import { seededShuffle } from "./seededShuffle";
+import { pink, white, cream, outlineSmall, headingStyle, subtextStyle, buttonStyle, rainbow } from "./theme";
 
 type Submission = {
   id: string;
@@ -72,13 +73,14 @@ export default function JudgingScreen({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
-          textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+          color: cream,
+          textShadow: outlineSmall,
+
           minHeight: "100vh",
         }}
       >
         <Header />
-        <h2>The Judge is reviewing backronyms...</h2>
+        <h2 style={subtextStyle}>The Judge is reviewing backronyms...</h2>
       </div>
     );
   }
@@ -90,7 +92,8 @@ export default function JudgingScreen({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
@@ -107,17 +110,17 @@ export default function JudgingScreen({
     <div
       style={{
         padding: "20px",
-        maxWidth: "700px",
+        maxWidth: "560px",
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "10px" }}>
+      <h1 style={headingStyle}>
         You're Judging!
       </h1>
       <div
@@ -126,15 +129,16 @@ export default function JudgingScreen({
           fontSize: "1.2rem",
           padding: "10px",
           borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+          background: white,
           fontWeight: "bold",
           color: "#000000",
+          textShadow: "none",
           textAlign: "center",
         }}
       >
         {theme}
       </div>
-      <p style={{ marginBottom: "20px" }}>Select the winning backronym(s).</p>
+      <p style={{ ...subtextStyle, marginBottom: "20px" }}>Select the winning backronym(s).</p>
 
       {submissions.map((sub, subIndex) => {
         const isSelected = selectedIds.includes(sub.id);
@@ -145,9 +149,11 @@ export default function JudgingScreen({
               marginBottom: "24px",
               padding: "16px",
               borderRadius: "10px",
-              background: isSelected ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.08)",
+              background: isSelected ? "#ffe3f0" : white,
+              color: "#192045",
+              textShadow: "none",
               textAlign: "left",
-              border: isSelected ? "2px solid #ff7ee5" : "2px solid transparent",
+              border: isSelected ? `3px solid ${pink}` : "3px solid transparent",
             }}
           >
             <label style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px", cursor: "pointer" }}>
@@ -155,6 +161,7 @@ export default function JudgingScreen({
                 type="checkbox"
                 checked={isSelected}
                 onChange={() => toggleSelected(sub.id)}
+                style={{ accentColor: pink }}
               />
               <h3 style={{ margin: 0 }}>
                 {anonymousSubmissions ? `Submission ${subIndex + 1}` : sub.player_name}
@@ -179,7 +186,7 @@ export default function JudgingScreen({
                     justifyContent: "center",
                     fontWeight: "bold",
                     color: "#000000",
-                    background: "linear-gradient(135deg, #ff7ee5, #7afcff)",
+                    background: pink,
                     borderRadius: "6px",
                     marginRight: "10px",
                   }}
@@ -193,33 +200,30 @@ export default function JudgingScreen({
         );
       })}
 
-      <div style={{ marginTop: "20px", display: "flex", flexDirection: "column", gap: "12px" }}>
+      <div style={{ marginTop: "20px" }}>
         <button
           onClick={() => onWinnerChosen(selectedIds[0])}
           disabled={!winnerEnabled}
           style={{
-            padding: "12px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
+            ...buttonStyle,
+            background: rainbow,
+            marginBottom: "12px",
             cursor: winnerEnabled ? "pointer" : "not-allowed",
-            border: "none",
             opacity: winnerEnabled ? 1 : 0.4,
           }}
         >
           Winner
         </button>
 
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
         <button
           onClick={() => onTieChosen(selectedIds)}
           disabled={!tieEnabled}
           style={{
-            padding: "12px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-            fontWeight: "bold",
+            ...buttonStyle,
+            background: pink,
+            marginBottom: 0,
             cursor: tieEnabled ? "pointer" : "not-allowed",
-            border: "none",
             opacity: tieEnabled ? 1 : 0.4,
           }}
         >
@@ -229,16 +233,14 @@ export default function JudgingScreen({
         <button
           onClick={onLie}
           style={{
-            padding: "12px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(270deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            cursor: "pointer",
-            border: "none",
+            ...buttonStyle,
+            background: white,
+            marginBottom: 0,
           }}
         >
           It's A Lie!
         </button>
+        </div>
       </div>
     </div>
   );

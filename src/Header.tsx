@@ -17,6 +17,7 @@ export default function Header({ compact = false }: HeaderProps) {
         src="/Acrosticism_Logo.png"
         alt="Acrosticism"
         style={{
+          width: "100%",
           maxWidth: compact ? "200px" : "500px",
           height: "auto",
         }}

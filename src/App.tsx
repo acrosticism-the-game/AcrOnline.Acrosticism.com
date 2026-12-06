@@ -19,6 +19,7 @@ import { useSpectatorCount } from "./presence";
 import SpectatorWriting from "./SpectatorWriting";
 import SpectatorJudging from "./SpectatorJudging";
 import DailyChallenge from "./DailyChallenge";
+import { pink, white, cream, outlineSmall, headingStyle, subtextStyle, buttonStyle, backButtonStyle, rainbow, rainbowSoft } from "./theme";
 
 // Google Sheets CSV URLs
 const WORDS_CSV =
@@ -519,16 +520,18 @@ export default function AcrOnline() {
     const timerColor = timeLeft <= 30 ? "#ff4444" : timeLeft <= 60 ? "#ffaa00" : "#44cc44";
 
     return (
-      <div style={{ padding: "20px", fontFamily: "Nunito, sans-serif", color: "#fff2cc", textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc", background: "transparent", minHeight: "100vh" }}>
+      <div style={{ padding: "20px", maxWidth: "560px", margin: "0 auto", fontFamily: "Nunito, sans-serif", color: cream, textShadow: outlineSmall, background: "transparent", minHeight: "100vh" }}>
         <Header />
-        <h2>Acrosticize your Word! You have 2 minutes.</h2>
-        <h3>Player: {currentPlayer}</h3>
+        <h2 style={subtextStyle}>Acrosticize your Word! You have 2 minutes.</h2>
+        <h3 style={{ ...headingStyle, fontSize: "clamp(32px, 8vw, 56px)" }}>Player: {currentPlayer}</h3>
 
         {/* Timer */}
         <div
           style={{
+            fontFamily: "Bangers, sans-serif",
+            letterSpacing: "0.03em",
             fontSize: "2.5rem",
-            fontWeight: "bold",
+            fontWeight: 400,
             color: timerColor,
             marginBottom: "16px",
             textAlign: "center",
@@ -558,9 +561,10 @@ export default function AcrOnline() {
               fontSize: "1.2rem",
               padding: "10px",
               borderRadius: "8px",
-              background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+              background: rainbowSoft,
               fontWeight: "bold",
               color: "#000000",
+              textShadow: "none",
               textAlign: "center",
             }}
           >
@@ -569,7 +573,7 @@ export default function AcrOnline() {
         )}
 
         {currentWord.split("").map((letter, i) => {
-          const accent = "linear-gradient(135deg, #ff7ee5, #7afcff)";
+          const accent = pink;
 
           return (
             <div
@@ -591,6 +595,7 @@ export default function AcrOnline() {
                   fontSize: "1.2rem",
                   color: "#000000",
                   background: accent,
+                  textShadow: "none",
                   borderRadius: "6px",
                   marginRight: "10px",
                 }}
@@ -618,12 +623,12 @@ export default function AcrOnline() {
         <button
           onClick={submitPlayerLines}
           style={{
+            ...buttonStyle,
+            background: pink,
+            maxWidth: "360px",
             marginTop: "20px",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            cursor: "pointer",
+            marginLeft: "auto",
+            marginRight: "auto",
           }}
         >
           Submit Backronym
@@ -635,9 +640,9 @@ export default function AcrOnline() {
   // Render reveal phase
   const renderRevealPhase = () => {
     return (
-      <div style={{ padding: "20px", fontFamily: "Nunito, sans-serif", color: "#fff2cc", textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc", background: "transparent", minHeight: "100vh" }}>
+      <div style={{ padding: "20px", maxWidth: "560px", margin: "0 auto", fontFamily: "Nunito, sans-serif", color: cream, textShadow: outlineSmall, background: "transparent", minHeight: "100vh" }}>
         <Header />
-        <h2>Time to judge your submissions!</h2>
+        <h2 style={{ ...headingStyle, fontSize: "clamp(36px, 8vw, 64px)" }}>Time to judge your submissions!</h2>
 
         {effectiveTheme && (
           <div
@@ -646,7 +651,8 @@ export default function AcrOnline() {
               fontSize: "1.2rem",
               padding: "10px",
               borderRadius: "8px",
-              background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+              background: rainbowSoft,
+              textShadow: "none",
               fontWeight: "bold",
               color: "#000000",
               textAlign: "center",
@@ -659,10 +665,10 @@ export default function AcrOnline() {
         {players.map((player, idx) => {
           const word = playerWords[idx] || "";
           const lines = submissions[player] || [];
-          const accent = "linear-gradient(135deg, #ff7ee5, #7afcff)";
+          const accent = pink;
 
           return (
-            <div key={idx} style={{ marginBottom: "20px" }}>
+            <div key={idx} style={{ marginBottom: "24px", padding: "16px", borderRadius: "10px", background: white, color: "#192045", textShadow: "none", textAlign: "left" }}>
               <h3>{player}</h3>
               {word.split("").map((letter, i) => (
                 <div
@@ -684,6 +690,7 @@ export default function AcrOnline() {
                       fontSize: "1.2rem",
                       color: "#000000",
                       background: accent,
+                      textShadow: "none",
                       borderRadius: "6px",
                       marginRight: "10px",
                     }}
@@ -699,378 +706,451 @@ export default function AcrOnline() {
           );
         })}
 
-        <button
-          onClick={nextRound}
-          style={{
-            marginTop: "20px",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            cursor: "pointer",
-          }}
-        >
-          Next Turn
-        </button>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginTop: "20px" }}>
+          <button
+            onClick={nextRound}
+            style={{
+              ...buttonStyle,
+              background: rainbow,
+              marginBottom: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2px",
+              lineHeight: 1.1,
+            }}
+          >
+            <span>Next Turn</span>
+            <span style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.7rem", fontWeight: "bold" }}>
+              Keep Playing
+            </span>
+          </button>
 
-        <button
-          onClick={() => {
-            setPlayers([]);
-            setPlayerWords([]);
-            setSubmissions({});
-            setCurrentLines([]);
-            setCurrentPlayerIndex(0);
-            setPhase("setup");
-          }}
-          style={{
-            marginTop: "20px",
-            marginLeft: "10px",
-            padding: "10px 20px",
-            borderRadius: "8px",
-            background: "linear-gradient(270deg, #ff7ee5, #7afcff)",
-            color: "#000000",
-            fontFamily: "Nunito, sans-serif",
-            fontWeight: 700,
-            cursor: "pointer",
-            border: "none",
-          }}
-        >
-          New Game
-        </button>
+          <button
+            onClick={() => {
+              setPlayers([]);
+              setPlayerWords([]);
+              setSubmissions({});
+              setCurrentLines([]);
+              setCurrentPlayerIndex(0);
+              setPhase("setup");
+            }}
+            style={{
+              ...buttonStyle,
+              background: pink,
+              marginBottom: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2px",
+              lineHeight: 1.1,
+            }}
+          >
+            <span>New Game</span>
+            <span style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.7rem", fontWeight: "bold" }}>
+              Start Over
+            </span>
+          </button>
+
+          <button
+            onClick={() => {
+              window.location.href = "https://shop.acrosticism.com";
+            }}
+            style={{
+              ...buttonStyle,
+              background: pink,
+              marginBottom: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2px",
+              lineHeight: 1.1,
+            }}
+          >
+            <span>Buy Now</span>
+            <span style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.7rem", fontWeight: "bold" }}>
+              Get Your Copy
+            </span>
+          </button>
+
+          <button
+            onClick={() => {
+              setPlayers([]);
+              setPlayerWords([]);
+              setSubmissions({});
+              setCurrentLines([]);
+              setCurrentPlayerIndex(0);
+              setPhase("setup");
+              setMode("trueHome");
+            }}
+            style={{
+              ...buttonStyle,
+              background: white,
+              marginBottom: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "2px",
+              lineHeight: 1.1,
+            }}
+          >
+            <span>Home</span>
+            <span style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.7rem", fontWeight: "bold" }}>
+              Main Menu
+            </span>
+          </button>
       </div>
+</div >
     );
-  };
+};
 
-  const showHostTools =
-    onlineIsHost &&
-    mode === "onlineRound" &&
-    currentRound !== null &&
-    roomStatus !== "match_complete" &&
-    ["theme_select", "writing", "judging", "reveal"].includes(currentRound.phase);
+const showHostTools =
+  onlineIsHost &&
+  mode === "onlineRound" &&
+  currentRound !== null &&
+  roomStatus !== "match_complete" &&
+  ["theme_select", "writing", "judging", "reveal"].includes(currentRound.phase);
 
-  const skipJudge = async () => {
-    if (!currentRound) return;
-    if (!window.confirm("Skip the current judge and move to the next turn?")) return;
-    try {
-      await advanceToNextRound(onlineRoomId, currentRound.id, onlinePlayerId, playerToken, hostToken);
-    } catch (err: any) {
-      console.error("Failed to skip judge:", err.message);
-    }
-  };
+const skipJudge = async () => {
+  if (!currentRound) return;
+  if (!window.confirm("Skip the current judge and move to the next turn?")) return;
+  try {
+    await advanceToNextRound(onlineRoomId, currentRound.id, onlinePlayerId, playerToken, hostToken);
+  } catch (err: any) {
+    console.error("Failed to skip judge:", err.message);
+  }
+};
 
-  const hostButtonStyle: React.CSSProperties = {
-    padding: "8px 14px",
-    borderRadius: "8px",
-    border: "none",
-    background: "rgba(0,0,0,0.55)",
-    color: "#fff2cc",
-    fontFamily: "Nunito, sans-serif",
-    fontWeight: "bold",
-    cursor: "pointer",
-  };
+const hostButtonStyle: React.CSSProperties = {
+  padding: "8px 14px",
+  borderRadius: "8px",
+  border: "none",
+  background: "rgba(0,0,0,0.55)",
+  color: "#fff2cc",
+  fontFamily: "Nunito, sans-serif",
+  fontWeight: "bold",
+  cursor: "pointer",
+};
 
-  const openPlayerPanel = async () => {
-    setPanelError("");
-    const { data } = await supabase
-      .from("room_players")
-      .select("id, player_name")
-      .eq("room_id", onlineRoomId)
-      .order("joined_at", { ascending: true });
-    setPanelPlayers(data || []);
-    setShowPlayerPanel(true);
-  };
+const openPlayerPanel = async () => {
+  setPanelError("");
+  const { data } = await supabase
+    .from("room_players")
+    .select("id, player_name")
+    .eq("room_id", onlineRoomId)
+    .order("joined_at", { ascending: true });
+  setPanelPlayers(data || []);
+  setShowPlayerPanel(true);
+};
 
-  const removeFromGame = async (player: { id: string; player_name: string }) => {
-    if (!window.confirm(`Remove ${player.player_name} from the game?`)) return;
-    setPanelError("");
-    try {
-      await removePlayer(onlineRoomId, hostToken, player.id);
-      setPanelPlayers((prev) => prev.filter((p) => p.id !== player.id));
-    } catch (err: any) {
-      setPanelError(err.message || "Could not remove that player.");
-    }
-  };
+const removeFromGame = async (player: { id: string; player_name: string }) => {
+  if (!window.confirm(`Remove ${player.player_name} from the game?`)) return;
+  setPanelError("");
+  try {
+    await removePlayer(onlineRoomId, hostToken, player.id);
+    setPanelPlayers((prev) => prev.filter((p) => p.id !== player.id));
+  } catch (err: any) {
+    setPanelError(err.message || "Could not remove that player.");
+  }
+};
 
-  const hostTools = showHostTools ? (
-    <div
-      style={{
-        position: "fixed",
-        bottom: "12px",
-        right: "12px",
-        zIndex: 1000,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-end",
-        gap: "8px",
-      }}
-    >
-      {showPlayerPanel && (
-        <div
-          style={{
-            background: "rgba(0,0,0,0.85)",
-            color: "#fff2cc",
-            fontFamily: "Nunito, sans-serif",
-            padding: "12px",
-            borderRadius: "10px",
-            minWidth: "210px",
-          }}
-        >
-          <div style={{ fontWeight: "bold", marginBottom: "8px" }}>Players</div>
-          {panelPlayers.map((p) => (
-            <div
-              key={p.id}
+const hostTools = showHostTools ? (
+  <div
+    style={{
+      position: "fixed",
+      bottom: "12px",
+      right: "12px",
+      zIndex: 1000,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-end",
+      gap: "8px",
+    }}
+  >
+    {showPlayerPanel && (
+      <div
+        style={{
+          background: "rgba(0,0,0,0.85)",
+          color: "#fff2cc",
+          fontFamily: "Nunito, sans-serif",
+          padding: "12px",
+          borderRadius: "10px",
+          minWidth: "210px",
+        }}
+      >
+        <div style={{ fontWeight: "bold", marginBottom: "8px" }}>Players</div>
+        {panelPlayers.map((p) => (
+          <div
+            key={p.id}
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "12px",
+              marginBottom: "6px",
+            }}
+          >
+            <span>
+              {p.player_name}
+              {p.id === onlinePlayerId ? " (you)" : ""}
+            </span>
+            {p.id !== onlinePlayerId && (
+              <button
+                onClick={() => removeFromGame(p)}
+                title="Remove player"
+                style={{
+                  padding: "2px 8px",
+                  borderRadius: "6px",
+                  background: "#ff4444",
+                  color: "white",
+                  fontWeight: "bold",
+                  cursor: "pointer",
+                  border: "none",
+                }}
+              >
+                ✕
+              </button>
+            )}
+          </div>
+        ))}
+        {panelError && (
+          <div style={{ color: "#ff8888", marginTop: "8px", fontSize: "0.9rem" }}>
+            {panelError}
+          </div>
+        )}
+      </div>
+    )}
+    <div style={{ display: "flex", gap: "8px" }}>
+      <button
+        onClick={showPlayerPanel ? () => setShowPlayerPanel(false) : openPlayerPanel}
+        style={hostButtonStyle}
+      >
+        {showPlayerPanel ? "Hide Players" : "Host: Players"}
+      </button>
+      <button onClick={skipJudge} style={hostButtonStyle}>
+        Host: Skip Judge
+      </button>
+    </div>
+  </div>
+) : null;
+
+const renderScreen = () => {
+  if (restoring) return null;
+  if (mode === "trueHome") {
+    return (
+      <TrueHome
+        onSelectPassAndPlay={() => setMode("local")}
+        onSelectOnline={() => setMode("onlineLanding")}
+        onSelectDaily={() => setMode("daily")}
+        startInModeChoice={openModeChoice}
+      />
+    );
+  }
+
+  if (mode === "daily") {
+    return (
+      <DailyChallenge
+        onBack={() => setMode("trueHome")}
+        onPlayMore={() => {
+          setOpenModeChoice(true);
+          setMode("trueHome");
+        }}
+      />
+    );
+  }
+
+  // Online mode rendering
+  if (mode === "onlineLanding") {
+    return (
+      <>
+        {notice && (
+          <div
+            style={{
+              position: "fixed",
+              top: 0,
+              left: 0,
+              right: 0,
+              zIndex: 1000,
+              padding: "14px 20px",
+              background: "#ff4444",
+              color: "#ffffff",
+              fontFamily: "Nunito, sans-serif",
+              fontWeight: "bold",
+              textAlign: "center",
+            }}
+          >
+            {notice}
+            <button
+              onClick={() => setNotice("")}
               style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "12px",
-                marginBottom: "6px",
+                marginLeft: "16px",
+                padding: "4px 12px",
+                borderRadius: "6px",
+                border: "none",
+                fontWeight: "bold",
+                cursor: "pointer",
               }}
             >
-              <span>
-                {p.player_name}
-                {p.id === onlinePlayerId ? " (you)" : ""}
-              </span>
-              {p.id !== onlinePlayerId && (
-                <button
-                  onClick={() => removeFromGame(p)}
-                  title="Remove player"
-                  style={{
-                    padding: "2px 8px",
-                    borderRadius: "6px",
-                    background: "#ff4444",
-                    color: "white",
-                    fontWeight: "bold",
-                    cursor: "pointer",
-                    border: "none",
-                  }}
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          ))}
-          {panelError && (
-            <div style={{ color: "#ff8888", marginTop: "8px", fontSize: "0.9rem" }}>
-              {panelError}
-            </div>
-          )}
-        </div>
-      )}
-      <div style={{ display: "flex", gap: "8px" }}>
-        <button
-          onClick={showPlayerPanel ? () => setShowPlayerPanel(false) : openPlayerPanel}
-          style={hostButtonStyle}
-        >
-          {showPlayerPanel ? "Hide Players" : "Host: Players"}
-        </button>
-        <button onClick={skipJudge} style={hostButtonStyle}>
-          Host: Skip Judge
-        </button>
-      </div>
-    </div>
-  ) : null;
-
-  const renderScreen = () => {
-    if (restoring) return null;
-    if (mode === "trueHome") {
-      return (
-        <TrueHome
-          onSelectPassAndPlay={() => setMode("local")}
-          onSelectOnline={() => setMode("onlineLanding")}
-          onSelectDaily={() => setMode("daily")}
-          startInModeChoice={openModeChoice}
-        />
-      );
-    }
-
-    if (mode === "daily") {
-      return (
-        <DailyChallenge
-          onBack={() => setMode("trueHome")}
-          onPlayMore={() => {
-            setOpenModeChoice(true);
+              OK
+            </button>
+          </div>
+        )}
+        <OnlineLanding
+          onSelectCreate={() => {
+            setNotice("");
+            setMode("onlineCreate");
+          }}
+          onSelectJoin={() => {
+            setNotice("");
+            setMode("onlineJoin");
+          }}
+          onBackToHome={() => {
+            setNotice("");
             setMode("trueHome");
           }}
         />
-      );
-    }
+      </>
+    );
+  }
 
-    // Online mode rendering
-    if (mode === "onlineLanding") {
-      return (
-        <>
-          {notice && (
-            <div
-              style={{
-                position: "fixed",
-                top: 0,
-                left: 0,
-                right: 0,
-                zIndex: 1000,
-                padding: "14px 20px",
-                background: "#ff4444",
-                color: "#ffffff",
-                fontFamily: "Nunito, sans-serif",
-                fontWeight: "bold",
-                textAlign: "center",
-              }}
-            >
-              {notice}
-              <button
-                onClick={() => setNotice("")}
-                style={{
-                  marginLeft: "16px",
-                  padding: "4px 12px",
-                  borderRadius: "6px",
-                  border: "none",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                }}
-              >
-                OK
-              </button>
-            </div>
-          )}
-          <OnlineLanding
-            onSelectCreate={() => {
-              setNotice("");
-              setMode("onlineCreate");
-            }}
-            onSelectJoin={() => {
-              setNotice("");
-              setMode("onlineJoin");
-            }}
-            onBackToHome={() => {
-              setNotice("");
-              setMode("trueHome");
-            }}
-          />
-        </>
-      );
-    }
-
-    if (mode === "onlineCreate") {
-      return (
-        <CreateRoom
-          words={words}
-          onRoomCreated={(roomId, roomCode, playerId, playerName, role, token, pToken) => {
+  if (mode === "onlineCreate") {
+    return (
+      <CreateRoom
+        words={words}
+        onRoomCreated={(roomId, roomCode, playerId, playerName, role, token, pToken) => {
           saveSession({ roomId, roomCode, playerId, isHost: true, role, hostToken: token, playerToken: pToken });
           setPlayerToken(pToken);
-            setOnlineRoomId(roomId);
-            setOnlineRoomCode(roomCode);
-            setOnlinePlayerId(playerId);
-            setOnlineIsHost(true);
-            setOnlineRole(role);
-            setHostToken(token);
-            setMode("onlineLobby");
-          }}
-          onBack={() => setMode("onlineLanding")}
-        />
-      );
-    }
+          setOnlineRoomId(roomId);
+          setOnlineRoomCode(roomCode);
+          setOnlinePlayerId(playerId);
+          setOnlineIsHost(true);
+          setOnlineRole(role);
+          setHostToken(token);
+          setMode("onlineLobby");
+        }}
+        onBack={() => setMode("onlineLanding")}
+      />
+    );
+  }
 
-    if (mode === "onlineJoin") {
-      return (
-        <JoinRoom
-          initialCode={initialCode}
-          onRoomJoined={(roomId, roomCode, playerId, playerName, role, pToken) => {
+  if (mode === "onlineJoin") {
+    return (
+      <JoinRoom
+        initialCode={initialCode}
+        onRoomJoined={(roomId, roomCode, playerId, playerName, role, pToken) => {
           saveSession({ roomId, roomCode, playerId, isHost: false, role, playerToken: pToken });
           setPlayerToken(pToken);
-          setHostToken("");            
-            setOnlineRoomId(roomId);
-            setOnlineRoomCode(roomCode);
-            setOnlinePlayerId(playerId);
-            setOnlineIsHost(false);
-            setOnlineRole(role);
-            setMode("onlineLobby");
-          }}
-          onBack={() => setMode("onlineLanding")}
-        />
-      );
-    }
+          setHostToken("");
+          setOnlineRoomId(roomId);
+          setOnlineRoomCode(roomCode);
+          setOnlinePlayerId(playerId);
+          setOnlineIsHost(false);
+          setOnlineRole(role);
+          setMode("onlineLobby");
+        }}
+        onBack={() => setMode("onlineLanding")}
+      />
+    );
+  }
 
-    if (mode === "onlineLobby") {
+  if (mode === "onlineLobby") {
+    return (
+      <WaitingLobby
+        roomId={onlineRoomId}
+        roomCode={onlineRoomCode}
+        playerId={onlinePlayerId}
+        isHost={onlineIsHost}
+        role={onlineRole}
+        spectatorCount={spectatorCount}
+        hostToken={hostToken}
+        onStartMatch={async () => {
+          try {
+            await startMatch(onlineRoomId, hostToken);
+          } catch (err: any) {
+            console.error("Failed to start match:", err.message);
+          }
+        }}
+        onBack={async () => {
+          const wasHost = onlineIsHost;
+          try {
+            if (wasHost) {
+              await closeRoom(onlineRoomId, hostToken);
+            } else if (onlineRole === "player") {
+              await leaveRoom(onlinePlayerId, playerToken);
+            }
+          } catch (err: any) {
+            console.error("Failed to leave room:", err.message);
+          }
+          clearSession();
+          setRoomStatus("waiting");
+          setOnlineRoomId("");
+          setOnlineRoomCode("");
+          setOnlinePlayerId("");
+          setOnlineIsHost(false);
+          setOnlineRole("player");
+          setHostToken("");
+          setCurrentRound(null);
+          setMode(wasHost ? "onlineCreate" : "onlineLanding");
+        }}
+        onRemoved={() => {
+          clearSession();
+          setRoomStatus("waiting");
+          setOnlineRoomId("");
+          setOnlineRoomCode("");
+          setOnlinePlayerId("");
+          setOnlineRole("player");
+          setCurrentRound(null);
+          setMode("onlineLanding");
+          setNotice("The host removed you from the room.");
+        }}
+      />
+    );
+  }
+  if (mode === "onlineRound" && roomStatus === "match_complete") {
+    if (matchNumber >= 3 || showResultsPage) {
       return (
-        <WaitingLobby
-          roomId={onlineRoomId}
-          roomCode={onlineRoomCode}
-          playerId={onlinePlayerId}
-          isHost={onlineIsHost}
-          role={onlineRole}
-          spectatorCount={spectatorCount}
-          hostToken={hostToken}
-          onStartMatch={async () => {
-            try {
-              await startMatch(onlineRoomId, hostToken);
-            } catch (err: any) {
-              console.error("Failed to start match:", err.message);
-            }
-          }}
-          onBack={async () => {
-            const wasHost = onlineIsHost;
-            try {
-              if (wasHost) {
-                await closeRoom(onlineRoomId, hostToken);
-              } else if (onlineRole === "player") {
-                await leaveRoom(onlinePlayerId, playerToken);
-              }
-            } catch (err: any) {
-              console.error("Failed to leave room:", err.message);
-            }
+        <MatchComplete
+          onBack={() => {
             clearSession();
-            setRoomStatus("waiting");
-            setOnlineRoomId("");
-            setOnlineRoomCode("");
-            setOnlinePlayerId("");
-            setOnlineIsHost(false);
             setOnlineRole("player");
             setHostToken("");
-            setCurrentRound(null);
-            setMode(wasHost ? "onlineCreate" : "onlineLanding");
-          }}
-          onRemoved={() => {
-            clearSession();
-            setRoomStatus("waiting");
+            setShowResultsPage(false);
             setOnlineRoomId("");
             setOnlineRoomCode("");
             setOnlinePlayerId("");
+            setOnlineIsHost(false);
+            setMatchNumber(1);
+            setNotice("");
+            setMode("trueHome");
+          }}
+          roomId={onlineRoomId}
+          onPlayAgain={() => {
+            clearSession();
             setOnlineRole("player");
-            setCurrentRound(null);
+            setHostToken("");
             setMode("onlineLanding");
-            setNotice("The host removed you from the room.");
+            setShowResultsPage(false);
+            setOnlineRoomId("");
+            setOnlineRoomCode("");
+            setOnlinePlayerId("");
+            setMatchNumber(1);
+          }}
+          onBuyNow={() => {
+            window.location.href = "https://shop.acrosticism.com";
           }}
         />
       );
     }
-    if (mode === "onlineRound" && roomStatus === "match_complete") {
-      if (matchNumber >= 3 || showResultsPage) {
-        return (
-          <MatchComplete
-            roomId={onlineRoomId}
-            onPlayAgain={() => {
-              clearSession();
-              setOnlineRole("player");
-              setHostToken("");
-              setMode("onlineLanding");
-              setShowResultsPage(false);
-              setOnlineRoomId("");
-              setOnlineRoomCode("");
-              setOnlinePlayerId("");
-              setMatchNumber(1);
-            }}
-            onBuyNow={() => {
-              window.location.href = "https://shop.acrosticism.com";
-            }}
-          />
-        );
-      }
 
-      return (
-        <PostMatchChoice
-          isHost={onlineIsHost}
-          roomId={onlineRoomId}
-          onNewMatch={async () => {
+    return (
+      <PostMatchChoice
+        isHost={onlineIsHost}
+        roomId={onlineRoomId}
+        onNewMatch={async () => {
           try {
             await startNewMatch(onlineRoomId, hostToken);
             setShowResultsPage(false);
@@ -1086,351 +1166,355 @@ export default function AcrOnline() {
           }
           setShowResultsPage(true);
         }}
+      />
+    );
+  }
+  if (mode === "onlineRound" && currentRound && onlineRole !== "player") {
+    if (currentRound.phase === "theme_select") {
+      return (
+        <ThemeSelect
+          isJudge={false}
+          themes={themes}
+          onThemeChosen={() => { }}
         />
       );
     }
-    if (mode === "onlineRound" && currentRound && onlineRole !== "player") {
-      if (currentRound.phase === "theme_select") {
-        return (
-          <ThemeSelect
-            isJudge={false}
-            themes={themes}
-            onThemeChosen={() => { }}
-          />
-        );
-      }
 
-      if (currentRound.phase === "writing") {
-        return (
-          <SpectatorWriting
-            roundId={currentRound.id}
-            roomId={onlineRoomId}
-            theme={currentRound.theme || ""}
-          />
-        );
-      }
-
-      if (currentRound.phase === "judging") {
-        return (
-          <SpectatorJudging
-            roundId={currentRound.id}
-            anonymousSubmissions={anonymousSubmissions}
-            theme={currentRound.theme || ""}
-          />
-        );
-      }
-
-      if (currentRound.phase === "reveal") {
-        return (
-          <RevealScreen
-            roomId={onlineRoomId}
-            roundId={currentRound.id}
-            isJudge={false}
-            isLastTurn={isLastTurn}
-            onNextRound={() => { }}
-          />
-        );
-      }
-
+    if (currentRound.phase === "writing") {
       return (
-        <div
-          style={{
-            padding: "20px",
-            textAlign: "center",
-            fontFamily: "Nunito, sans-serif",
-            color: "#fff2cc",
-            textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
-            minHeight: "100vh",
-          }}
-        >
-          <Header />
-          <h2>Acrosticizing in progress... You will see the winner(s) shortly.</h2>
-        </div>
+        <SpectatorWriting
+          roundId={currentRound.id}
+          roomId={onlineRoomId}
+          theme={currentRound.theme || ""}
+        />
       );
     }
-    if (mode === "onlineRound" && currentRound) {
-      const isJudge = currentRound.judge_player_id === onlinePlayerId;
 
-      if (currentRound.phase === "theme_select") {
-        return (
-          <ThemeSelect
-            isJudge={isJudge}
-            themes={themes}
-            wordFilter={wordFilter}
-            onThemeChosen={async (theme) => {
-              try {
-                await chooseTheme(currentRound.id, onlinePlayerId, playerToken, theme);
-              } catch (err: any) {
-                console.error("Failed to choose theme:", err.message);
-              }
-            }}
-          />
-        );
-      }
+    if (currentRound.phase === "judging") {
+      return (
+        <SpectatorJudging
+          roundId={currentRound.id}
+          anonymousSubmissions={anonymousSubmissions}
+          theme={currentRound.theme || ""}
+        />
+      );
+    }
 
-      if (currentRound.phase === "writing") {
-        return (
-          <WritingPhaseOnline
-            roundId={currentRound.id}
-            playerId={onlinePlayerId}
-            isJudge={isJudge}
-            theme={currentRound.theme || ""}
-            words={words}
-            wordFilter={wordFilter}
-            playerToken={playerToken}
-            onSubmitted={() => { }}
-            onForceAdvance={async () => {
-              try {
-                await forceAdvanceToJudging(currentRound.id, onlinePlayerId, playerToken);
-              } catch (err: any) {
-                console.error("Failed to force advance:", err.message);
-              }
-            }}
-          />
-        );
-      }
+    if (currentRound.phase === "reveal") {
+      return (
+        <RevealScreen
+          roomId={onlineRoomId}
+          roundId={currentRound.id}
+          isJudge={false}
+          isLastTurn={isLastTurn}
+          onNextRound={() => { }}
+        />
+      );
+    }
 
-      if (currentRound.phase === "judging") {
-        return (
-          <JudgingScreen
-            roundId={currentRound.id}
-            isJudge={isJudge}
-            anonymousSubmissions={anonymousSubmissions}
-            theme={currentRound.theme || ""}
-            onWinnerChosen={async (submissionId) => {
-              try {
-                await chooseWinners(currentRound.id, onlinePlayerId, playerToken, [submissionId]);
-              } catch (err: any) {
-                console.error("Failed to choose winner:", err.message);
-              }
-            }}
-            onTieChosen={async (submissionIds) => {
-              try {
-                await chooseWinners(currentRound.id, onlinePlayerId, playerToken, submissionIds);
-              } catch (err: any) {
-                console.error("Failed to choose tie winners:", err.message);
-              }
-            }}
-            onLie={async () => {
-              try {
-                await declareLie(currentRound.id, onlinePlayerId, playerToken);
-              } catch (err: any) {
-                console.error("Failed to declare lie:", err.message);
-              }
-            }}
-          />
-        );
-      }
+    return (
+      <div
+        style={{
+          padding: "20px",
+          textAlign: "center",
+          fontFamily: "Nunito, sans-serif",
+          color: cream,
+          textShadow: outlineSmall,
+          minHeight: "100vh",
+        }}
+      >
+        <Header />
+        <h2 style={subtextStyle}>Acrosticizing in progress... You will see the winner(s) shortly.</h2>
+      </div>
+    );
+  }
+  if (mode === "onlineRound" && currentRound) {
+    const isJudge = currentRound.judge_player_id === onlinePlayerId;
 
-      if (currentRound.phase === "reveal") {
-        return (
-          <RevealScreen
-            roomId={onlineRoomId}
-            roundId={currentRound.id}
-            isJudge={isJudge}
-            isLastTurn={isLastTurn}
-            onNextRound={async () => {
+    if (currentRound.phase === "theme_select") {
+      return (
+        <ThemeSelect
+          isJudge={isJudge}
+          themes={themes}
+          wordFilter={wordFilter}
+          onThemeChosen={async (theme) => {
+            try {
+              await chooseTheme(currentRound.id, onlinePlayerId, playerToken, theme);
+            } catch (err: any) {
+              console.error("Failed to choose theme:", err.message);
+            }
+          }}
+        />
+      );
+    }
+
+    if (currentRound.phase === "writing") {
+      return (
+        <WritingPhaseOnline
+          roundId={currentRound.id}
+          playerId={onlinePlayerId}
+          isJudge={isJudge}
+          theme={currentRound.theme || ""}
+          words={words}
+          wordFilter={wordFilter}
+          playerToken={playerToken}
+          onSubmitted={() => { }}
+          onForceAdvance={async () => {
+            try {
+              await forceAdvanceToJudging(currentRound.id, onlinePlayerId, playerToken);
+            } catch (err: any) {
+              console.error("Failed to force advance:", err.message);
+            }
+          }}
+        />
+      );
+    }
+
+    if (currentRound.phase === "judging") {
+      return (
+        <JudgingScreen
+          roundId={currentRound.id}
+          isJudge={isJudge}
+          anonymousSubmissions={anonymousSubmissions}
+          theme={currentRound.theme || ""}
+          onWinnerChosen={async (submissionId) => {
+            try {
+              await chooseWinners(currentRound.id, onlinePlayerId, playerToken, [submissionId]);
+            } catch (err: any) {
+              console.error("Failed to choose winner:", err.message);
+            }
+          }}
+          onTieChosen={async (submissionIds) => {
+            try {
+              await chooseWinners(currentRound.id, onlinePlayerId, playerToken, submissionIds);
+            } catch (err: any) {
+              console.error("Failed to choose tie winners:", err.message);
+            }
+          }}
+          onLie={async () => {
+            try {
+              await declareLie(currentRound.id, onlinePlayerId, playerToken);
+            } catch (err: any) {
+              console.error("Failed to declare lie:", err.message);
+            }
+          }}
+        />
+      );
+    }
+
+    if (currentRound.phase === "reveal") {
+      return (
+        <RevealScreen
+          roomId={onlineRoomId}
+          roundId={currentRound.id}
+          isJudge={isJudge}
+          isLastTurn={isLastTurn}
+          onNextRound={async () => {
             try {
               await advanceToNextRound(onlineRoomId, currentRound.id, onlinePlayerId, playerToken, hostToken);
             } catch (err: any) {
               console.error("Failed to advance to next round:", err.message);
             }
           }}
-          />
-        );
-      }
-
-      return (
-        <div style={{ color: "#fff2cc", padding: "20px", textAlign: "center" }}>
-          Turn phase "{currentRound.phase}" not yet built.
-        </div>
+        />
       );
     }
 
-    // Phase rendering
-    if (phase === "setup") {
-      return (
-        <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto", textAlign: "center", fontFamily: "Nunito, sans-serif", color: "#fff2cc", textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc" }}>
-          <Header />
-          <h1 style={{
-            textAlign: "center",
-            color: "#fff2cc",
-            fontFamily: "Nunito, sans-serif",
-            fontWeight: 700,
-            textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
-            padding: "12px",
-            borderRadius: "8px",
-            fontSize: "50px",
-          }}>
-            Play Acrosticism With Friends!
-          </h1>
+    return (
+      <div style={{ color: "#fff2cc", padding: "20px", textAlign: "center" }}>
+        Turn phase "{currentRound.phase}" not yet built.
+      </div>
+    );
+  }
 
-          <h2>Players</h2>
-          {players.map((player, idx) => (
-            <div key={idx} style={{ marginBottom: "8px", display: "flex", gap: "8px" }}>
+  // Phase rendering
+  if (phase === "setup") {
+    return (
+      <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto", textAlign: "center", fontFamily: "Nunito, sans-serif", color: cream, textShadow: outlineSmall }}>
+        <Header />
+        <h1 style={headingStyle}>
+          Play Acrosticism With Friends!
+        </h1>
+
+        <h2 style={subtextStyle}>Players</h2>
+        {players.map((player, idx) => (
+          <div key={idx} style={{ marginBottom: "8px", display: "flex", gap: "8px" }}>
+            <input
+              type="text"
+              value={player}
+              onChange={(e) => updatePlayerName(idx, e.target.value)}
+              placeholder={`Player ${idx + 1} name`}
+              style={{
+                flex: 1,
+                padding: "8px",
+                borderRadius: "6px",
+                border: "1px solid #ccc",
+              }}
+            />
+            <button
+              onClick={() => setPlayers(players.filter((_, i) => i !== idx))}
+              style={{
+                padding: "8px 12px",
+                borderRadius: "6px",
+                background: "#ff4444",
+                color: "white",
+                fontWeight: "bold",
+                cursor: "pointer",
+                border: "none",
+              }}
+            >
+              ✕
+            </button>
+          </div>
+        ))}
+        <button
+          onClick={addPlayer}
+          disabled={players.length >= 6}
+          style={{
+            ...buttonStyle,
+            background: pink,
+            width: "80%",
+            marginTop: "10px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            marginBottom: 0,
+            cursor: players.length >= 6 ? "not-allowed" : "pointer",
+            opacity: players.length >= 6 ? 0.5 : 1,
+          }}
+        >
+          Add Player
+        </button>
+
+        <div style={{ marginTop: "20px", textAlign: "center" }}>
+          <h2 style={subtextStyle}>Theme</h2>
+          <div
+            style={{
+              position: "relative",
+              display: "flex",
+              background: white,
+              boxShadow: "0 4px 0 rgba(25, 32, 69, 0.3)",
+              borderRadius: "999px",
+              padding: "4px",
+              marginBottom: "12px",
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                top: "4px",
+                bottom: "4px",
+                left: "4px",
+                width: "calc(50% - 4px)",
+                borderRadius: "999px",
+                background: pink,
+                transform: themeMode === "random" ? "translateX(0)" : "translateX(100%)",
+                transition: "transform 0.2s ease",
+              }}
+            />
+            {(["random", "custom"] as const).map((value) => (
+              <button
+                key={value}
+                onClick={() => setThemeMode(value)}
+                style={{
+                  position: "relative",
+                  flex: 1,
+                  padding: "12px",
+                  background: "transparent",
+                  border: "none",
+                  fontWeight: "bold",
+                  fontSize: "1.05rem",
+                  cursor: "pointer",
+                  color: "#000000",
+                  textShadow: "none",
+                }}
+              >
+                {value === "random" ? "Random Theme" : "Custom Theme"}
+              </button>
+            ))}
+          </div>
+
+          {themeMode === "custom" && (
+            <div style={{ marginTop: "10px", textAlign: "center" }}>
               <input
                 type="text"
-                value={player}
-                onChange={(e) => updatePlayerName(idx, e.target.value)}
-                placeholder={`Player ${idx + 1} name`}
+                value={customTheme}
+                onChange={(e) => setCustomTheme(e.target.value)}
+                placeholder="Enter custom theme..."
                 style={{
-                  flex: 1,
+                  width: "100%",
                   padding: "8px",
                   borderRadius: "6px",
                   border: "1px solid #ccc",
                 }}
               />
-              <button
-                onClick={() => setPlayers(players.filter((_, i) => i !== idx))}
-                style={{
-                  padding: "8px 12px",
-                  borderRadius: "6px",
-                  background: "#ff4444",
-                  color: "white",
-                  fontWeight: "bold",
-                  cursor: "pointer",
-                  border: "none",
-                }}
-              >
-                ✕
-              </button>
             </div>
-          ))}
-          <button
-            onClick={addPlayer}
-            disabled={players.length >= 6}
-            style={{
-              marginTop: "10px",
-              padding: "8px 16px",
-              borderRadius: "6px",
-              cursor: players.length >= 6 ? "not-allowed" : "pointer",
-              background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            }}
-          >
-            Add Player
-          </button>
-
-          <div style={{ marginTop: "20px", textAlign: "center" }}>
-            <h2>Theme</h2>
-            <div style={{ marginBottom: "8px" }}>
-              <label>
-                <input
-                  type="radio"
-                  value="random"
-                  checked={themeMode === "random"}
-                  onChange={() => setThemeMode("random")}
-                  style={{ marginRight: "8px" }}
-                />
-                Random Theme
-              </label>
-            </div>
-            <div>
-              <label>
-                <input
-                  type="radio"
-                  value="custom"
-                  checked={themeMode === "custom"}
-                  onChange={() => setThemeMode("custom")}
-                  style={{ marginRight: "8px" }}
-                />
-                Custom Theme
-              </label>
-            </div>
-
-            {themeMode === "custom" && (
-              <div style={{ marginTop: "10px", textAlign: "center" }}>
-                <input
-                  type="text"
-                  value={customTheme}
-                  onChange={(e) => setCustomTheme(e.target.value)}
-                  placeholder="Enter custom theme..."
-                  style={{
-                    width: "100%",
-                    padding: "8px",
-                    borderRadius: "6px",
-                    border: "1px solid #ccc",
-                  }}
-                />
-              </div>
-            )}
-          </div>
-
-          <button
-            onClick={beginStartSetup}
-            disabled={!canContinueFromSetup}
-            style={{
-              marginTop: "20px",
-              padding: "10px 20px",
-              borderRadius: "8px",
-              background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-              textShadow: canContinueFromSetup
-                ? "0 0 20px #1155cc, 0 0 40px #1155cc"
-                : "none",
-              fontWeight: "bold",
-              cursor: canContinueFromSetup ? "pointer" : "not-allowed",
-              border: "none",
-            }}
-          >
-            Start Game
-          </button>
-          <button
-            onClick={() => setMode("trueHome")}
-            style={{
-              marginTop: "20px",
-              marginLeft: "10px",
-              padding: "10px 20px",
-              borderRadius: "8px",
-              background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-              fontWeight: "bold",
-              cursor: "pointer",
-              border: "none",
-            }}
-          >
-            Go Back
-          </button>
+          )}
         </div>
-      );
-    }
 
-    if (phase === "start") {
-      return (
-        <div style={{ padding: "20px", textAlign: "center", fontFamily: "Nunito, sans-serif", color: "#fff2cc", textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc", background: "transparent", minHeight: "100vh" }}>
-          <Header />
-          <h2>Get Ready!</h2>
-          <p style={{ fontSize: "1.2rem", marginBottom: "20px" }}>
-            The theme is hidden until you begin acrosticizing.
-          </p>
-          <button
-            onClick={startWritingPhase}
-            style={{
-              padding: "12px 24px",
-              borderRadius: "8px",
-              background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-              fontWeight: "bold",
-              cursor: "pointer",
-            }}
-          >
-            Reveal Theme & Start Acrosticizing
-          </button>
-        </div>
-      );
-    }
+        <button
+          onClick={beginStartSetup}
+          disabled={!canContinueFromSetup}
+          style={{
+            ...buttonStyle,
+            background: rainbow,
+            width: "60%",
+            marginTop: "20px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            cursor: canContinueFromSetup ? "pointer" : "not-allowed",
+            opacity: canContinueFromSetup ? 1 : 0.5,
+          }}
+        >
+          Start Game
+        </button>
+        <button
+          onClick={() => setMode("trueHome")}
+          style={{
+            ...backButtonStyle,
+          }}
+        >
+          Go Back
+        </button>
+      </div>
+    );
+  }
 
-    if (phase === "writing") {
-      return renderWritingPhase();
-    }
+  if (phase === "start") {
+    return (
+      <div style={{ padding: "20px", maxWidth: "560px", margin: "0 auto", textAlign: "center", fontFamily: "Nunito, sans-serif", color: cream, textShadow: outlineSmall, background: "transparent", minHeight: "100vh" }}>
+        <Header />
+        <h2 style={headingStyle}>Get Ready!</h2>
+        <p style={{ ...subtextStyle, marginBottom: "20px" }}>
+          The theme is hidden until you begin acrosticizing.
+        </p>
+        <button
+          onClick={startWritingPhase}
+          style={{
+            ...buttonStyle,
+            background: pink,
+          }}
+        >
+          Reveal Theme & Start Acrosticizing
+        </button>
+      </div>
+    );
+  }
 
-    if (phase === "reveal") {
-      return renderRevealPhase();
-    }
+  if (phase === "writing") {
+    return renderWritingPhase();
+  }
 
-    return null;
-  };
+  if (phase === "reveal") {
+    return renderRevealPhase();
+  }
 
-  return (
-    <>
-      {hostTools}
-      {renderScreen()}
-    </>
-  );
+  return null;
+};
+
+return (
+  <>
+    {hostTools}
+    {renderScreen()}
+  </>
+);
 }

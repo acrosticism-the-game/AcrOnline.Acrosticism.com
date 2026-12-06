@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
+import { rainbowSoft, cream, outlineSmall, outlineLarge } from "./theme";
 
 const TIMER_SECONDS = 120;
 
@@ -101,8 +102,8 @@ export default function SpectatorWriting({ roundId, roomId, theme }: SpectatorWr
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
@@ -114,7 +115,7 @@ export default function SpectatorWriting({ roundId, roomId, theme }: SpectatorWr
           fontSize: "1.8rem",
           padding: "14px",
           borderRadius: "10px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+          background: rainbowSoft,
           fontWeight: "bold",
           color: "#000000",
           textShadow: "none",
@@ -129,6 +130,9 @@ export default function SpectatorWriting({ roundId, roomId, theme }: SpectatorWr
             fontSize: "5rem",
             fontWeight: "bold",
             color: timerColor,
+            fontFamily: "Bangers, sans-serif",
+            letterSpacing: "0.03em",
+            textShadow: outlineLarge,
             marginBottom: "20px",
           }}
         >
@@ -136,7 +140,17 @@ export default function SpectatorWriting({ roundId, roomId, theme }: SpectatorWr
         </div>
       )}
 
-      <div style={{ fontSize: "3rem", fontWeight: 800, marginBottom: "12px" }}>
+      <div
+        style={{
+          fontFamily: "Bangers, sans-serif",
+          fontSize: "clamp(2.5rem, 8vw, 4.5rem)",
+          fontWeight: 400,
+          letterSpacing: "0.03em",
+          marginBottom: "12px",
+          color: cream,
+          textShadow: outlineLarge,
+        }}
+      >
         {headline}
       </div>
 

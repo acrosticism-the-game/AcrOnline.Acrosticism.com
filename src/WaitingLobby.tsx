@@ -4,6 +4,16 @@ import Header from "./Header";
 import { supabase } from "./supabaseClient";
 import { removePlayer } from "./roomUtils";
 import { Role } from "./session";
+import {
+  pink,
+  backButtonStyle,
+  cream,
+  outlineSmall,
+  outlineLarge,
+  headingStyle,
+  subheadingStyle,
+  buttonStyle,
+} from "./theme";
 
 type Player = {
   id: string;
@@ -110,23 +120,26 @@ export default function WaitingLobby({
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "10px" }}>
+      <h1 style={headingStyle}>
         Waiting Lobby
       </h1>
 
       {showjoininfo ? (
         <div style={{ marginBottom: "30px" }}>
-          <div style={{ fontSize: "1.3rem", marginBottom: "8px" }}>Room Code</div>
+          <div style={subheadingStyle}>Room Code</div>
           <div
             style={{
-              fontSize: "clamp(2.5rem, 12vw, 5rem)",
-              fontWeight: 800,
+              fontFamily: "Bangers, sans-serif",
+              fontSize: "clamp(3rem, 14vw, 6rem)",
+              color: cream,
+              textShadow: outlineLarge,
+              fontWeight: 400,
               letterSpacing: "0.15em",
               marginBottom: "20px",
             }}
@@ -154,7 +167,7 @@ export default function WaitingLobby({
         </div>
       )}
 
-      <h2 style={{ marginBottom: "10px" }}>Players ({players.length}/7)</h2>
+      <h2 style={subheadingStyle}>Players ({players.length}/7)</h2>
 
       <div style={{ marginBottom: "20px" }}>
         {players.map((p) => (
@@ -214,13 +227,13 @@ export default function WaitingLobby({
           onClick={onStartMatch}
           disabled={!canStart}
           style={{
-            padding: "12px 24px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            fontSize: "1.1rem",
+            ...buttonStyle,
+            background: pink,
+            maxWidth: "360px",
+            marginLeft: "auto",
+            marginRight: "auto",
+            opacity: canStart ? 1 : 0.5,
             cursor: canStart ? "pointer" : "not-allowed",
-            border: "none",
           }}
         >
           Start Round
@@ -235,15 +248,10 @@ export default function WaitingLobby({
           onBack();
         }}
         style={{
-          display: "block",
-          margin: "24px auto 0",
-          padding: "12px 24px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
+          ...backButtonStyle,
+          width: "120px",
+          marginTop: "16px",
+          marginBottom: 0,
         }}
       >
         {isHost ? "Back" : "Leave"}

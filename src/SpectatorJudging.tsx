@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
+import { pink, white, cream, outlineSmall, headingStyle, rainbowSoft } from "./theme";
 import { seededShuffle } from "./seededShuffle";
 
 type Submission = {
@@ -55,13 +56,13 @@ export default function SpectatorJudging({
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "10px" }}>
+      <h1 style={headingStyle}>
         The Judge is deciding...
       </h1>
 
@@ -71,7 +72,7 @@ export default function SpectatorJudging({
           fontSize: "1.6rem",
           padding: "12px",
           borderRadius: "10px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
+          background: rainbowSoft,
           fontWeight: "bold",
           color: "#000000",
           textShadow: "none",
@@ -89,7 +90,9 @@ export default function SpectatorJudging({
             marginBottom: "24px",
             padding: "16px",
             borderRadius: "10px",
-            background: "rgba(255,255,255,0.08)",
+            background: white,
+            color: "#192045",
+            textShadow: "none",
             textAlign: "left",
           }}
         >
@@ -112,7 +115,7 @@ export default function SpectatorJudging({
                   fontWeight: "bold",
                   color: "#000000",
                   textShadow: "none",
-                  background: "linear-gradient(135deg, #ff7ee5, #7afcff)",
+                  background: pink,
                   borderRadius: "6px",
                   marginRight: "10px",
                   flexShrink: 0,

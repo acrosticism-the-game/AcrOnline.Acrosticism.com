@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
+import { pink, cream, outlineSmall, headingStyle, subtextStyle, buttonStyle } from "./theme";
 
 type Submission = {
   id: string;
@@ -78,7 +79,8 @@ export default function RevealScreen({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
@@ -100,17 +102,17 @@ export default function RevealScreen({
     <div
       style={{
         padding: "20px",
-        maxWidth: "700px",
+        maxWidth: "560px",
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "36px", marginBottom: "20px" }}>
+      <h1 style={{ ...headingStyle, fontSize: "clamp(36px, 8vw, 64px)" }}>
         {headline}
       </h1>
 
@@ -121,8 +123,10 @@ export default function RevealScreen({
             marginBottom: "24px",
             padding: "16px",
             borderRadius: "10px",
-            background: sub.is_winner ? "rgba(255, 215, 0, 0.18)" : "rgba(255,255,255,0.08)",
-            border: sub.is_winner ? "2px solid gold" : "2px solid transparent",
+            background: sub.is_winner ? "#fff3c4" : "#ffffff",
+            color: "#192045",
+            textShadow: "none",
+            border: sub.is_winner ? "3px solid #e9a437" : "3px solid transparent",
             textAlign: "left",
           }}
         >
@@ -149,9 +153,7 @@ export default function RevealScreen({
                   justifyContent: "center",
                   fontWeight: "bold",
                   color: "#000000",
-                  background: sub.is_winner
-                    ? "linear-gradient(135deg, gold, #ffec8b)"
-                    : "linear-gradient(135deg, #ff7ee5, #7afcff)",
+                  background: sub.is_winner ? "#e9a437" : pink,
                   borderRadius: "6px",
                   marginRight: "10px",
                 }}
@@ -164,7 +166,7 @@ export default function RevealScreen({
         </div>
       ))}
 
-      <h2 style={{ marginBottom: "10px" }}>Scoreboard</h2>
+      <h2 style={subtextStyle}>Scoreboard</h2>
       <div style={{ marginBottom: "30px" }}>
         {scores.map((p) => (
           <div key={p.id} style={{ fontSize: "1.1rem", marginBottom: "6px" }}>
@@ -177,19 +179,17 @@ export default function RevealScreen({
         <button
           onClick={onNextRound}
           style={{
-            padding: "12px 24px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            fontSize: "1.1rem",
-            cursor: "pointer",
-            border: "none",
+            ...buttonStyle,
+            background: pink,
+            maxWidth: "360px",
+            marginLeft: "auto",
+            marginRight: "auto",
           }}
         >
           {isLastTurn ? "End The Round" : "Next Turn"}
         </button>
       ) : (
-        <div>Waiting for the Judge to pass the role...</div>
+        <div style={subtextStyle}>Waiting for the Judge to pass the role...</div>
       )}
     </div>
   );

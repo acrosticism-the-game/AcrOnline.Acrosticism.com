@@ -41,8 +41,8 @@ type DailyChallengeProps = {
   onPlayMore: () => void;
 };
 
-const pinkToBlue = "linear-gradient(90deg, #ff7ee5, #7afcff)";
-const blueToPink = "linear-gradient(90deg, #7afcff, #ff7ee5)";
+const pinkToBlue = "#f673b5";
+const blueToPink = "#ffffff";
 const rainbow = "linear-gradient(90deg, #ff6b6b, #ffa94d, #ffe066, #69db7c, #4dabf7, #b197fc)";
 
 const pageStyle: React.CSSProperties = {
@@ -51,16 +51,44 @@ const pageStyle: React.CSSProperties = {
   margin: "0 auto",
   textAlign: "center",
   fontFamily: "Nunito, sans-serif",
-  color: "#fff2cc",
-  textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+  color: "#fff3d6",
   minHeight: "100vh",
 };
 
 const headingStyle: React.CSSProperties = {
-  fontWeight: 700,
-  fontSize: "clamp(32px, 9vw, 50px)",
-  marginBottom: "24px",
+  fontFamily: "Bangers, sans-serif",
+  fontWeight: 400,
+  fontSize: "clamp(48px, 10vw, 80px)",
+  letterSpacing: "0.03em",
+  lineHeight: 1.1,
+  marginBottom: "20px",
+  color: "#fff3d6",
+  textShadow: `
+    4px 0 0 #192045,
+    3.5px 2px 0 #192045,
+    2px 3.5px 0 #192045,
+    0 4px 0 #192045,
+    -2px 3.5px 0 #192045,
+    -3.5px 2px 0 #192045,
+    -4px 0 0 #192045,
+    -3.5px -2px 0 #192045,
+    -2px -3.5px 0 #192045,
+    0 -4px 0 #192045,
+    2px -3.5px 0 #192045,
+    3.5px -2px 0 #192045
+  `,
 };
+
+const smallOutline = `
+  2px 0 0 #192045,
+  1.4px 1.4px 0 #192045,
+  0 2px 0 #192045,
+  -1.4px 1.4px 0 #192045,
+  -2px 0 0 #192045,
+  -1.4px -1.4px 0 #192045,
+  0 -2px 0 #192045,
+  1.4px -1.4px 0 #192045
+`;
 
 const bigButtonStyle: React.CSSProperties = {
   display: "block",
@@ -349,23 +377,110 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       <div style={pageStyle}>
         <Header />
         <h1 style={headingStyle}>Get Ready!</h1>
-        <p style={{ fontSize: "1.2rem", marginBottom: "4px" }}>
+        <p
+  style={{
+    fontSize: "1.5rem",
+    fontWeight: "bold",
+    marginBottom: "8px",
+    textShadow: `
+      2px 0 0 #192045,
+      1.4px 1.4px 0 #192045,
+      0 2px 0 #192045,
+      -1.4px 1.4px 0 #192045,
+      -2px 0 0 #192045,
+      -1.4px -1.4px 0 #192045,
+      0 -2px 0 #192045,
+      1.4px -1.4px 0 #192045
+    `,
+  }}
+>
           {`Daily Challenge No. ${number}`}
         </p>
-        <p style={{ fontSize: "1.1rem", marginBottom: "24px" }}>{formatDateLabel(today)}</p>
+       <p
+  style={{
+    fontSize: "1.2rem",
+    marginBottom: "32px",
+    textShadow: `
+      2px 0 0 #192045,
+      1.4px 1.4px 0 #192045,
+      0 2px 0 #192045,
+      -1.4px 1.4px 0 #192045,
+      -2px 0 0 #192045,
+      -1.4px -1.4px 0 #192045,
+      0 -2px 0 #192045,
+      1.4px -1.4px 0 #192045
+    `,
+  }}
+>
+          {formatDateLabel(today)}
+        </p>
         {streakCount > 0 && (
-          <p style={{ fontSize: "1.1rem", marginBottom: "12px" }}>
-            {`Day streak: ${streakCount}. Play today to keep it going!`}
-          </p>
-        )}
-        <p style={{ fontSize: "1.2rem", marginBottom: "12px" }}>
+  <p
+    style={{
+      fontSize: "1.1rem",
+      marginBottom: "12px",
+      fontWeight: "bold",
+      textShadow: `
+        2px 0 0 #192045,
+        1.4px 1.4px 0 #192045,
+        0 2px 0 #192045,
+        -1.4px 1.4px 0 #192045,
+        -2px 0 0 #192045,
+        -1.4px -1.4px 0 #192045,
+        0 -2px 0 #192045,
+        1.4px -1.4px 0 #192045
+      `,
+    }}
+  >
+    {`Day streak: ${streakCount}. Play today to keep it going!`}
+  </p>
+)}
+        <p
+  style={{
+    fontSize: "1.2rem",
+    marginBottom: "4px",
+    fontWeight: "bold",
+    textShadow: `
+      2px 0 0 #192045,
+      1.4px 1.4px 0 #192045,
+      0 2px 0 #192045,
+      -1.4px 1.4px 0 #192045,
+      -2px 0 0 #192045,
+      -1.4px -1.4px 0 #192045,
+      0 -2px 0 #192045,
+      1.4px -1.4px 0 #192045
+    `,
+  }}
+>
           The theme is hidden until you are ready to acrosticize.
         </p>
-        <p style={{ fontSize: "1rem", marginBottom: "28px" }}>
-          Click the button below. You will have 2 minutes to write your backronym.
-        </p>
+        <p
+  style={{
+    fontSize: "1rem",
+    marginBottom: "28px",
+    textShadow: `
+      2px 0 0 #192045,
+      1.4px 1.4px 0 #192045,
+      0 2px 0 #192045,
+      -1.4px 1.4px 0 #192045,
+      -2px 0 0 #192045,
+      -1.4px -1.4px 0 #192045,
+      0 -2px 0 #192045,
+      1.4px -1.4px 0 #192045
+    `,
+  }}
+>
+  Click the button below. You will have 2 minutes to write your backronym.
+</p>
 
-        <button
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "16px",
+            marginTop: "20px",
+          }}
+        > <button
           onClick={startChallenge}
           disabled={!listsReady}
           style={{
@@ -373,18 +488,26 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
             background: rainbow,
             opacity: listsReady ? 1 : 0.5,
             cursor: listsReady ? "pointer" : "not-allowed",
+            marginBottom: 0,
           }}
         >
-          {listsReady
-            ? "Acrosticize THIS!"
-            : listsLoaded
-            ? "Could not load. Check your connection and refresh."
-            : "Loading..."}
-        </button>
+            {listsReady
+              ? "Acrosticize THIS!"
+              : listsLoaded
+                ? "Could not load. Check your connection and refresh."
+                : "Loading..."}
+          </button>
 
-        <button onClick={onBack} style={{ ...bigButtonStyle, background: blueToPink }}>
-          Back
-        </button>
+          <button
+            onClick={onBack}
+            style={{
+              ...bigButtonStyle, background: blueToPink, marginBottom: 0,
+            }}
+          >
+            Back
+          </button>
+        </div>
+
       </div>
     );
   }
@@ -396,13 +519,39 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
     return (
       <div style={pageStyle}>
         <Header />
-        <h2>{`Daily Challenge No. ${number}`}</h2>
+        <h2
+  style={{
+    fontFamily: "Bangers, sans-serif",
+    fontWeight: 400,
+    fontSize: "clamp(28px, 6vw, 40px)",
+    letterSpacing: "0.03em",
+    lineHeight: 1.1,
+    marginTop: "0",
+    marginBottom: "16px",
+    color: "#fff3d6",
+    textShadow: `
+      2px 0 0 #192045,
+      1.4px 1.4px 0 #192045,
+      0 2px 0 #192045,
+      -1.4px 1.4px 0 #192045,
+      -2px 0 0 #192045,
+      -1.4px -1.4px 0 #192045,
+      0 -2px 0 #192045,
+      1.4px -1.4px 0 #192045
+    `,
+  }}
+>
+  {`Daily Challenge No. ${number}`}
+</h2>
 
         <div
           style={{
             fontSize: "2.5rem",
             fontWeight: "bold",
             color: timerColor,
+            fontFamily: "Bangers, sans-serif",
+            letterSpacing: "0.03em",
+            textShadow: smallOutline,
             marginBottom: "16px",
           }}
         >
@@ -413,6 +562,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
           <div
             style={{
               color: "#ff4444",
+              textShadow: smallOutline,
               fontWeight: "bold",
               marginBottom: "12px",
               fontSize: "1.2rem",
@@ -436,7 +586,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
                 fontWeight: "bold",
                 fontSize: "1.2rem",
                 color: "#000000",
-                background: "linear-gradient(135deg, #ff7ee5, #7afcff)",
+                background: pinkToBlue,
                 borderRadius: "6px",
                 marginRight: "10px",
                 flexShrink: 0,
@@ -467,7 +617,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         ))}
 
         {message && (
-          <div style={{ color: "#ff9999", fontWeight: "bold", marginTop: "12px" }}>{message}</div>
+          <div style={{ color: "#ff9999", fontWeight: "bold", marginTop: "12px", textShadow: smallOutline }}>{message}</div>
         )}
 
         <button
@@ -487,17 +637,17 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
     );
   }
 
-     // Screen 3: done and share
+  // Screen 3: done and share
   return (
     <div style={pageStyle}>
       <Header compact />
       <h1 style={headingStyle}>Nice work!</h1>
-      <p style={{ fontSize: "1.1rem", marginBottom: "20px" }}>
+      <p style={{ fontSize: "1.1rem", marginBottom: "20px", textShadow: smallOutline }}>
         Share your backronym with your friends. Come back tomorrow for a new challenge.
       </p>
 
       {streakCount > 0 && (
-        <p style={{ fontSize: "1.2rem", fontWeight: "bold", marginBottom: "20px" }}>
+        <p style={{ fontSize: "1.2rem", fontWeight: "bold", marginBottom: "20px", textShadow: smallOutline }}>
           {`Day streak: ${streakCount}`}
           {streak.best > streakCount ? ` (best: ${streak.best})` : ""}
         </p>
@@ -520,7 +670,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         </button>
       )}
 
-      {imageStatus && <p style={{ marginBottom: "16px" }}>{imageStatus}</p>}
+      {imageStatus && <p style={{ marginBottom: "16px", textShadow: smallOutline }}>{imageStatus}</p>}
 
       <button
         onClick={copyShare}
@@ -537,7 +687,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         Copy Text
       </button>
 
-      {copyStatus && <p style={{ marginBottom: "16px" }}>{copyStatus}</p>}
+      {copyStatus && <p style={{ marginBottom: "16px", textShadow: smallOutline }}>{copyStatus}</p>}
 
       {(cardFailed || showTextBox) && (
         <textarea
@@ -579,17 +729,17 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
           }}
         />
       ) : (
-        !cardFailed && <p style={{ marginBottom: "16px" }}>Making your share image...</p>
+        !cardFailed && <p style={{ marginBottom: "16px", textShadow: smallOutline }}>Making your share image...</p>
       )}
 
       {cardFailed && (
-        <p style={{ marginBottom: "16px" }}>
+        <p style={{ marginBottom: "16px", textShadow: smallOutline }}>
           The share image could not be made, but you can still copy the text above.
         </p>
       )}
 
       {record.filtered && (
-        <p style={{ fontSize: "0.95rem", marginBottom: "16px" }}>
+        <p style={{ fontSize: "0.95rem", marginBottom: "16px", textShadow: smallOutline }}>
           A line was left out by the word filter.
         </p>
       )}

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Header from "./Header";
 import { createRoom, filterRoomCodeWords } from "./roomUtils";
 import { containsProfanity } from "./profanity";
+import { pink, cream, outlineSmall, headingStyle, buttonStyle, backButtonStyle } from "./theme";
 import { Role } from "./session";
 
 type CreateRoomProps = {
@@ -104,9 +105,7 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
             borderRadius: "999px",
             border: "none",
             cursor: "pointer",
-            background: checked
-              ? "linear-gradient(90deg, #ff7ee5, #7afcff)"
-              : "rgba(255,255,255,0.25)",
+            background: checked ? pink : "#b8bdd6",
             transition: "background 0.2s ease",
           }}
         >
@@ -135,13 +134,13 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "30px" }}>
+      <h1 style={headingStyle}>
         You Are The Host!
       </h1>
 
@@ -149,7 +148,8 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
         style={{
           position: "relative",
           display: "flex",
-          background: "rgba(255,255,255,0.15)",
+          background: "#ffffff",
+boxShadow: "0 4px 0 rgba(25, 32, 69, 0.3)",
           borderRadius: "999px",
           padding: "4px",
           marginBottom: "12px",
@@ -163,7 +163,7 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
             left: "4px",
             width: "calc(50% - 4px)",
             borderRadius: "999px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
+            background: "#f673b5",
             transform: hostRole === "player" ? "translateX(0)" : "translateX(100%)",
             transition: "transform 0.2s ease",
           }}
@@ -181,7 +181,7 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
               fontWeight: "bold",
               fontSize: "1.05rem",
               cursor: "pointer",
-              color: hostRole === value ? "#000000" : "#fff2cc",
+              color: hostRole === value ? "#000000" : "#000000",
               textShadow: "none",
             }}
           >
@@ -237,15 +237,10 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
         onClick={handleCreate}
         disabled={loading || words.length === 0}
         style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
+          ...buttonStyle,
+          background: pink,
           cursor: loading ? "not-allowed" : "pointer",
+          opacity: loading || words.length === 0 ? 0.5 : 1,
         }}
       >
         {loading ? "Creating..." : "Host The Room"}
@@ -253,18 +248,7 @@ export default function CreateRoom({ words, onRoomCreated, onBack }: CreateRoomP
 
       <button
         onClick={onBack}
-        style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: loading ? "not-allowed" : "pointer",
-          border: "none",
-        }}
+        style={{ ...backButtonStyle, cursor: loading ? "not-allowed" : "pointer" }}
       >
         Back
       </button>

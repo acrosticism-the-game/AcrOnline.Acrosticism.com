@@ -9,9 +9,8 @@ type TrueHomeProps = {
   onSelectDaily: () => void;
   startInModeChoice?: boolean;
 };
-
-const pinkToBlue = "linear-gradient(90deg, #ff7ee5, #7afcff)";
-const blueToPink = "linear-gradient(90deg, #7afcff, #ff7ee5)";
+const pinkToBlue = "#f673b5";
+const blueToPink = "#ffffff";
 const rainbow = "linear-gradient(90deg, #ff6b6b, #ffa94d, #ffe066, #69db7c, #4dabf7, #b197fc)";
 
 const buttonStyle: React.CSSProperties = {
@@ -21,28 +20,49 @@ const buttonStyle: React.CSSProperties = {
   padding: "16px",
   marginBottom: "16px",
   borderRadius: "8px",
-  fontWeight: "bold",
-  fontSize: "1.1rem",
+  fontWeight: 400,
+  fontSize: "1.5rem",
   cursor: "pointer",
   border: "none",
-  color: "#000000",
+  color: "#192045",
   textShadow: "none",
   textAlign: "center",
   textDecoration: "none",
-  fontFamily: "Nunito, sans-serif",
+  fontFamily: "Bangers, sans-serif",
+  letterSpacing: "0.03em",
+  boxShadow: "0 4px 0 rgba(25, 32, 69, 0.3)",
 };
 
 const subtitleStyle: React.CSSProperties = {
   display: "block",
   fontSize: "0.85rem",
-  fontWeight: "normal",
+  fontWeight: "700",
   marginTop: "4px",
+  fontFamily: "Nunito, sans-serif",
 };
 
 const headingStyle: React.CSSProperties = {
-  fontWeight: 700,
-  fontSize: "clamp(32px, 9vw, 50px)",
-  marginBottom: "40px",
+  fontFamily: "Bangers, sans-serif",
+  fontWeight: 400,
+  fontSize: "clamp(48px, 10vw, 80px)",
+  letterSpacing: "0.03em",
+  lineHeight: 1.1,
+  marginBottom: "20px",
+  color: "#fff3d6",
+  textShadow: `
+    4px 0 0 #192045,
+    3.5px 2px 0 #192045,
+    2px 3.5px 0 #192045,
+    0 4px 0 #192045,
+    -2px 3.5px 0 #192045,
+    -3.5px 2px 0 #192045,
+    -4px 0 0 #192045,
+    -3.5px -2px 0 #192045,
+    -2px -3.5px 0 #192045,
+    0 -4px 0 #192045,
+    2px -3.5px 0 #192045,
+    3.5px -2px 0 #192045
+  `,
 };
 
 // True when the app is shown inside another page, such as the Google Site embed.
@@ -75,7 +95,6 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
         color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
         minHeight: "100vh",
       }}
     >
@@ -145,7 +164,12 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
 
           <button
             onClick={onSelectPassAndPlay}
-            style={{ ...buttonStyle, background: blueToPink }}
+            style={{
+              ...buttonStyle,
+              background: blueToPink,
+              color: "#192045"
+            }}
+
           >
             Practice Mode
             <span style={subtitleStyle}>Everyone on this device</span>
@@ -153,61 +177,134 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
 
           <button
             onClick={() => setChoosingMode(false)}
-            style={{ ...buttonStyle, background: pinkToBlue }}
+            style={{
+              ...buttonStyle,
+              background: blueToPink,
+              width: "30%",
+              minWidth: "120px",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}
           >
             Back
           </button>
         </>
       ) : (
         <>
-          <h1 style={headingStyle}>Ready to Acrosticize?</h1>
+          <h1 style={headingStyle}>
+            Words are hard.
+            <br />
+            Acrosticism isn't.
+          </h1>
 
-          {embedded ? (
-            <a
-              href={`${DAILY_SHARE_URL}/?install=1`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ ...buttonStyle, background: blueToPink }}
-            >
-              Download The App
-              <span style={subtitleStyle}>Play and share on your phone (opens a new tab)</span>
-            </a>
-          ) : (
+          <p
+            style={{
+              fontFamily: "Bangers, sans-serif",
+              fontSize: "clamp(28px, 5vw, 40px)",
+              letterSpacing: "0.03em",
+              marginTop: "0",
+              marginBottom: "40px",
+              color: "#fff3d6",
+              textShadow: `
+  2px 0 0 #192045,
+  1.4px 1.4px 0 #192045,
+  0 2px 0 #192045,
+  -1.4px 1.4px 0 #192045,
+  -2px 0 0 #192045,
+  -1.4px -1.4px 0 #192045,
+  0 -2px 0 #192045,
+  1.4px -1.4px 0 #192045
+`,
+            }}
+          >
+            Ready to Acrosticize?
+          </p>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "16px",
+            }}
+          >
+            {embedded ? (
+              <a
+                href={`${DAILY_SHARE_URL}/?install=1`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  ...buttonStyle,
+                  background: rainbow,
+                  marginBottom: 0,
+                }}
+              >
+                Download The App
+                <span style={subtitleStyle}>
+                  Play and share on your phone
+                </span>
+              </a>
+            ) : (
+              <button
+                onClick={onSelectDaily}
+                style={{
+                  ...buttonStyle,
+                  background: rainbow,
+                  marginBottom: 0,
+                }}
+              >
+                Acrosticize THIS!
+                <span style={subtitleStyle}>
+                  Daily Word. Weekly Theme.
+                </span>
+              </button>
+            )}
+
             <button
-              onClick={onSelectDaily}
-              style={{ ...buttonStyle, background: rainbow }}
+              onClick={() => setShowRules(true)}
+              style={{
+                ...buttonStyle,
+                background: pinkToBlue,
+                marginBottom: 0,
+              }}
             >
-              Acrosticize THIS!
-              <span style={subtitleStyle}>Daily Word. Weekly Theme. Share The Chaos.</span>
+              How to Play
+              <span style={subtitleStyle}>
+                Learn the Rules
+              </span>
             </button>
-          )}
 
-          <button
-            onClick={() => setChoosingMode(true)}
-            style={{ ...buttonStyle, background: pinkToBlue }}
-          >
-            Play Now
-            <span style={subtitleStyle}>Online or Practice Modes</span>
-          </button>
+            <button
+              onClick={() => setChoosingMode(true)}
+              style={{
+                ...buttonStyle,
+                background: blueToPink,
+                color: "#192045",
+                marginBottom: 0,
+              }}
+            >
+              Play Now
+              <span style={subtitleStyle}>
+                Online or Practice Modes
+              </span>
+            </button>
 
-
-          <button
-            onClick={() => setShowRules(true)}
-            style={{ ...buttonStyle, background: blueToPink }}
-          >
-            How to Play
-            <span style={subtitleStyle}>Learn the rules</span>
-          </button>
-
-          <a
-            href="https://www.acrosticism.com"
-            target={getLinkTarget()}
-            rel="noopener noreferrer"
-            style={{ ...buttonStyle, background: pinkToBlue }}
-          >
-            Acrosticism.com
-            <span style={subtitleStyle}>Visit the official website</span>
-          </a>
+            <a
+              href="https://www.acrosticism.com"
+              target={getLinkTarget()}
+              rel="noopener noreferrer"
+              style={{
+                ...buttonStyle,
+                background: blueToPink,
+                color: "#192045",
+                marginBottom: 0,
+              }}
+            >
+              Acrosticism.com
+              <span style={subtitleStyle}>
+                Visit the Official Website
+              </span>
+            </a>
+          </div>
         </>
       )}
     </div>

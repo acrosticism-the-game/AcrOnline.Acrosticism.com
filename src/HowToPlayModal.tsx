@@ -1,10 +1,9 @@
 import React, { useEffect } from "react";
+import { pink, rainbow } from "./theme";
 
 type HowToPlayModalProps = {
   onClose: () => void;
 };
-
-const pinkToBlue = "linear-gradient(90deg, #ff7ee5, #7afcff)";
 
 const stepStyle: React.CSSProperties = {
   display: "flex",
@@ -19,7 +18,7 @@ const numberStyle: React.CSSProperties = {
   width: "28px",
   height: "28px",
   borderRadius: "50%",
-  background: pinkToBlue,
+  background: pink,
   color: "#000000",
   fontWeight: "bold",
   display: "flex",
@@ -148,7 +147,7 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
             padding: "14px",
             borderRadius: "8px",
             border: "none",
-            background: pinkToBlue,
+            background: rainbow,
             color: "#000000",
             fontWeight: "bold",
             fontSize: "1.05rem",

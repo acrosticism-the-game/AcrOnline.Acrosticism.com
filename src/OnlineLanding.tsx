@@ -1,5 +1,6 @@
 import React from "react";
 import Header from "./Header";
+import { pink, white, cream, outlineSmall, headingStyle, buttonStyle, backButtonStyle } from "./theme";
 
 type OnlineLandingProps = {
   onSelectCreate: () => void;
@@ -16,72 +17,33 @@ export default function OnlineLanding({ onSelectCreate, onSelectJoin, onBackToHo
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1
-        style={{
-          fontWeight: 700,
-          fontSize: "50px",
-          marginBottom: "40px",
-        }}
-      >
+      <h1 style={{ ...headingStyle, marginBottom: "40px" }}>
         Play Acrosticism Online
       </h1>
 
       <button
         onClick={onSelectCreate}
-        style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
-        }}
+        style={{ ...buttonStyle, background: pink }}
       >
         Be The Host
       </button>
 
 <button
         onClick={onSelectJoin}
-        style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
-        }}
+        style={{ ...buttonStyle, background: white }}
       >
         Join The Host
       </button>
 
       <button
         onClick={onBackToHome}
-        style={{
-          display: "block",
-          width: "100%",
-          padding: "16px",
-          marginBottom: "16px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
-        }}
+        style={backButtonStyle}
       >
         Go Back
       </button>

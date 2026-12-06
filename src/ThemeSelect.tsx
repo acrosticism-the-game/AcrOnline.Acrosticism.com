@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Header from "./Header";
 import { containsProfanity } from "./profanity";
+import { pink, white, cream, outlineSmall, subheadingStyle, buttonStyle } from "./theme";
 
 type ThemeSelectProps = {
   isJudge: boolean;
@@ -34,13 +35,13 @@ export default function ThemeSelect({ isJudge, themes, onThemeChosen, wordFilter
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
-          textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
       <Header />
-        <h2>Waiting for the Judge to choose a theme...</h2>
+        <h2 style={subheadingStyle}>Waiting for the Judge to choose a theme...</h2>
       </div>
     );
   }
@@ -53,40 +54,77 @@ export default function ThemeSelect({ isJudge, themes, onThemeChosen, wordFilter
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "20px" }}>
+      <h1 style={subheadingStyle}>
         You're the Judge!
       </h1>
-      <p style={{ marginBottom: "20px" }}>Choose a theme for this turn.</p>
+      <h2
+        style={{
+          fontFamily: "Nunito, sans-serif",
+          fontWeight: 800,
+          fontSize: "clamp(1.5rem, 4vw, 2.0rem)",
+          lineHeight: 1.2,
+          marginTop: 0,
+          marginBottom: "20px",
+          color: cream,
+          textShadow: outlineSmall,
+        }}
+      >
+        Choose a theme for this turn.
+      </h2>
 
-      <div style={{ marginBottom: "8px" }}>
-        <label>
-          <input
-            type="radio"
-            value="random"
-            checked={themeMode === "random"}
-            onChange={() => setThemeMode("random")}
-            style={{ marginRight: "8px" }}
-          />
-          Random Theme
-        </label>
-      </div>
-      <div style={{ marginBottom: "20px" }}>
-        <label>
-          <input
-          type="radio"
-            value="custom"
-            checked={themeMode === "custom"}
-            onChange={() => setThemeMode("custom")}
-            style={{ marginRight: "8px" }}
-          />
-          Custom Theme
-        </label>
+      <div
+        style={{
+          position: "relative",
+          display: "flex",
+          background: white,
+          boxShadow: "0 4px 0 rgba(25, 32, 69, 0.3)",
+          borderRadius: "999px",
+          padding: "4px",
+          marginBottom: "20px",
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            top: "4px",
+            bottom: "4px",
+            left: "4px",
+            width: "calc(50% - 4px)",
+            borderRadius: "999px",
+            background: pink,
+            transform: themeMode === "random" ? "translateX(0)" : "translateX(100%)",
+            transition: "transform 0.2s ease",
+          }}
+        />
+        {(["random", "custom"] as const).map((value) => (
+          <button
+            key={value}
+            onClick={() => {
+              setThemeMode(value);
+              setError("");
+            }}
+            style={{
+              position: "relative",
+              flex: 1,
+              padding: "12px",
+              background: "transparent",
+              border: "none",
+              fontWeight: "bold",
+              fontSize: "1.05rem",
+              cursor: "pointer",
+              color: "#000000",
+              textShadow: "none",
+            }}
+          >
+            {value === "random" ? "Random Theme" : "Custom Theme"}
+          </button>
+        ))}
       </div>
 
       {themeMode === "custom" && (
@@ -118,13 +156,12 @@ export default function ThemeSelect({ isJudge, themes, onThemeChosen, wordFilter
         onClick={handleConfirm}
         disabled={themeMode === "custom" && customTheme.trim().length === 0}
         style={{
-          padding: "12px 24px",
-          borderRadius: "8px",
-          background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-          fontWeight: "bold",
-          fontSize: "1.1rem",
-          cursor: "pointer",
-          border: "none",
+          ...buttonStyle,
+          background: pink,
+          maxWidth: "360px",
+          marginLeft: "auto",
+          marginRight: "auto",
+          opacity: themeMode === "custom" && customTheme.trim().length === 0 ? 0.5 : 1,
         }}
       >
         Confirm Theme

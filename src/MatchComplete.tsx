@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Header from "./Header";
 import { supabase } from "./supabaseClient";
+import { pink, white, cream, outlineSmall, headingStyle, subtextStyle, buttonStyle, rainbow } from "./theme";
 
 type PlayerScore = {
   id: string;
@@ -12,9 +13,10 @@ type MatchCompleteProps = {
   roomId: string;
   onPlayAgain: () => void;
   onBuyNow: () => void;
+  onBack: () => void;
 };
 
-export default function MatchComplete({ roomId, onPlayAgain, onBuyNow }: MatchCompleteProps) {
+export default function MatchComplete({ roomId, onPlayAgain, onBuyNow, onBack }: MatchCompleteProps) {
   const [scores, setScores] = useState<PlayerScore[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -42,7 +44,8 @@ export default function MatchComplete({ roomId, onPlayAgain, onBuyNow }: MatchCo
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+          textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
@@ -63,24 +66,24 @@ export default function MatchComplete({ roomId, onPlayAgain, onBuyNow }: MatchCo
         margin: "0 auto",
         textAlign: "center",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
-        textShadow: "0 0 20px #1155cc, 0 0 40px #1155cc",
+        color: cream,
+        textShadow: outlineSmall,
         minHeight: "100vh",
       }}
     >
       <Header />
-      <h1 style={{ fontWeight: 700, fontSize: "40px", marginBottom: "20px" }}>
+      <h1 style={headingStyle}>
          Round Complete!
       </h1>
 
-      <h2 style={{ marginBottom: "10px" }}>
+      <h2 style={subtextStyle}>
         {winners.length > 1 ? "Winners" : "Winner"}
       </h2>
-      <div style={{ fontSize: "1.5rem", marginBottom: "30px", fontWeight: "bold" }}>
+      <div style={{ ...headingStyle, fontSize: "clamp(36px, 9vw, 64px)", marginBottom: "30px" }}>
         {winners.map((w) => w.player_name).join(" & ")}
       </div>
 
-      <h2 style={{ marginBottom: "10px" }}>Final Scoreboard</h2>
+      <h2 style={subtextStyle}>Final Scoreboard</h2>
       <div>
         {scores.map((p) => (
           <div key={p.id} style={{ fontSize: "1.2rem", marginBottom: "8px" }}>
@@ -94,31 +97,33 @@ export default function MatchComplete({ roomId, onPlayAgain, onBuyNow }: MatchCo
         <button
           onClick={onPlayAgain}
           style={{
-            padding: "12px 24px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #7afcff, #ff7ee5)",
-            fontWeight: "bold",
-            cursor: "pointer",
-            marginRight: "12px",
-            border: "none",
+            ...buttonStyle,
+            background: rainbow,
+            marginBottom: "12px",
           }}
         >
           Play Again
         </button>
 
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
         <button
           onClick={onBuyNow}
           style={{
-            padding: "12px 24px",
-            borderRadius: "8px",
-            background: "linear-gradient(90deg, #ff7ee5, #7afcff)",
-            fontWeight: "bold",
-            cursor: "pointer",
-            border: "none",
+            ...buttonStyle,
+            background: pink,
+            marginBottom: 0,
           }}
         >
           Buy Now
         </button>
+
+        <button
+          onClick={onBack}
+          style={{ ...buttonStyle, background: white, marginBottom: 0 }}
+        >
+          Home
+        </button>
+        </div>
       </div>
     </div>
   );
