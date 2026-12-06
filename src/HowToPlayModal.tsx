@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { pink, rainbow } from "./theme";
+import { pink, cream, rainbow, navy, buttonStyle } from "./theme";
 
 type HowToPlayModalProps = {
   onClose: () => void;
@@ -93,9 +93,10 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
           boxSizing: "border-box",
           padding: "24px 20px",
           borderRadius: "12px",
-          background: "#0b1540",
-          border: "2px solid #7afcff",
-          color: "#fff2cc",
+          background: cream,
+          border: "none",
+          boxShadow: "0 4px 0 rgba(25, 32, 69, 0.3)",
+          color: navy,
           textShadow: "none",
           fontFamily: "Nunito, sans-serif",
         }}
@@ -109,7 +110,7 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
             right: "12px",
             background: "transparent",
             border: "none",
-            color: "#fff2cc",
+            color: navy,
             fontSize: "1.6rem",
             cursor: "pointer",
             lineHeight: 1,
@@ -120,7 +121,14 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
 
         <h2
           id="how-to-play-title"
-          style={{ margin: "0 0 6px", fontSize: "1.6rem", textAlign: "center" }}
+          style={{
+            margin: "0 0 6px",
+            fontFamily: "Bangers, sans-serif",
+            fontWeight: 400,
+            letterSpacing: "0.03em",
+            fontSize: "2.4rem",
+            textAlign: "center",
+          }}
         >
           How to Play
         </h2>
@@ -141,18 +149,10 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
         <button
           onClick={onClose}
           style={{
-            display: "block",
-            width: "100%",
-            marginTop: "20px",
-            padding: "14px",
-            borderRadius: "8px",
-            border: "none",
+            ...buttonStyle,
             background: rainbow,
-            color: "#000000",
-            fontWeight: "bold",
-            fontSize: "1.05rem",
-            cursor: "pointer",
-            fontFamily: "Nunito, sans-serif",
+            marginTop: "20px",
+            marginBottom: 0,
           }}
         >
           Got it, let's play!
@@ -166,7 +166,8 @@ export default function HowToPlayModal({ onClose }: HowToPlayModalProps) {
             display: "block",
             marginTop: "14px",
             textAlign: "center",
-            color: "#7afcff",
+            color: navy,
+            fontWeight: 700,
             fontSize: "0.9rem",
           }}
         >

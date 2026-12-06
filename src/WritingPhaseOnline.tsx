@@ -233,7 +233,8 @@ export default function WritingPhaseOnline({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+textShadow: outlineSmall,
           minHeight: "100vh",
         }}
       >
@@ -282,7 +283,8 @@ export default function WritingPhaseOnline({
           padding: "20px",
           textAlign: "center",
           fontFamily: "Nunito, sans-serif",
-          color: "#fff2cc",
+          color: cream,
+textShadow: outlineSmall,
 
           minHeight: "100vh",
         }}
@@ -302,7 +304,8 @@ export default function WritingPhaseOnline({
         maxWidth: "600px",
         margin: "0 auto",
         fontFamily: "Nunito, sans-serif",
-        color: "#fff2cc",
+        color: cream,
+textShadow: outlineSmall,
 
         minHeight: "100vh",
       }}

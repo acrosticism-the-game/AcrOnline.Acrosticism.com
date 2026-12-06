@@ -14,11 +14,11 @@ export default function Header({ compact = false }: HeaderProps) {
       }}
     >
       <img
-        src="/Acrosticism_Logo.png"
+        src="/logo-full-600.png"
         alt="Acrosticism"
         style={{
           width: "100%",
-          maxWidth: compact ? "200px" : "500px",
+          maxWidth: compact ? "200px" : "400px",
           height: "auto",
         }}
       />

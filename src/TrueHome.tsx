@@ -194,15 +194,15 @@ export default function TrueHome({ onSelectPassAndPlay, onSelectOnline, onSelect
           <h1
             style={{
               ...headingStyle,
+              marginTop: "1rem",
               fontSize: "clamp(2rem, 6vw, 3.25rem)",
               // Break out of the 600px column so the tagline can sit on one line.
-              width: "min(920px, calc(100vw - 40px))",
+              width: "min(1100px, calc(100vw - 40px))",
               position: "relative",
               left: "50%",
               transform: "translateX(-50%)",
             }}
           >
-          <h1 style={{ ...headingStyle, fontSize: "clamp(2rem, 6vw, 3.25rem)" }}>
             Words are Hard. Acrosticism isn’t.
           </h1>
 

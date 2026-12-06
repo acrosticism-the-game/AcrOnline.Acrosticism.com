@@ -12,6 +12,7 @@ import {
   outlineLarge,
   headingStyle,
   subheadingStyle,
+  subtextStyle,
   buttonStyle,
 } from "./theme";
 
@@ -167,7 +168,7 @@ export default function WaitingLobby({
         </div>
       )}
 
-      <h2 style={subheadingStyle}>Players ({players.length}/7)</h2>
+      <h2 style={subtextStyle}>Players ({players.length}/7)</h2>
 
       <div style={{ marginBottom: "20px" }}>
         {players.map((p) => (
