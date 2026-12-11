@@ -56,7 +56,7 @@ const SHOW_URL = true;
 
 // A short invitation in the bottom left, above the web address (set to false to hide it).
 const SHOW_CTA = true;
-const CTA_LINES = ["Think you’ve got what it takes?", " ", "Acrosticize THIS at"];
+const CTA_LINES = ["Ha! Beat THIS!", "", "Acrosticize THIS at"];
 
 const fontString = (weight: number, size: number) =>
   `${weight} ${Math.round(size)}px "${CARD_FONT}", "Nunito", sans-serif`;
@@ -249,10 +249,10 @@ const buildLayout = (
     y += 18 * scale;
     const verdictSize = 40 * scale;
     ctx.font = fontString(FONT_REGULAR, verdictSize);
-    wrapText(ctx, `“${input.judgment.verdict}”`, maxWidth).forEach((row) => {
+    wrapText(ctx, input.judgment.verdict, maxWidth).forEach((row) => {
       commands.push({
         text: row,
-        font: fontString(FONT_REGULAR, verdictSize),
+        font: `italic ${fontString(FONT_REGULAR, verdictSize)}`,
         color: INK,
         x: 0,
         y: y + verdictSize * 0.95,

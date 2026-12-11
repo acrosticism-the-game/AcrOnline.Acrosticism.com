@@ -155,7 +155,7 @@ export const buildShareText = (args: {
     body,
     ...judgeLines,
     "",
-    "Think you’ve got what it takes?",
+    "Ha! Beat THIS!",
     `Acrosticize THIS at ${DAILY_SHARE_URL}`,
     `${SHARE_HANDLE} ${DAILY_HASHTAGS}`,
   ].join("\n");
