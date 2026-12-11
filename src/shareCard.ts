@@ -3,12 +3,20 @@ import { DAILY_HASHTAGS, DAILY_SHARE_URL, SHARE_HANDLE } from "./dailyUtils";
 // Builds the shareable image for a finished daily challenge: your background image
 // with the challenge number, word, theme and the player's backronym drawn on top.
 
+export type ShareCardJudgment = {
+  score: number;
+  badge: string;
+  verdict: string;
+  topPercent?: number | null;
+};
+
 export type ShareCardInput = {
   number: number;
   theme: string;
   word: string;
   lines: string[];
   streak?: number;
+  judgment?: ShareCardJudgment;
 };
 
 export const CARD_WIDTH = 1080;
@@ -60,6 +68,7 @@ type DrawCommand = {
   x: number;
   y: number;
   center: boolean;
+  pill?: { fill: string; top: number; height: number; padX: number };
 };
 
 // Splits text into rows that fit the width. Very long words are broken up.
@@ -148,6 +157,32 @@ const buildLayout = (
   addCentered(subtitle, FONT_REGULAR, 38 * scale, INK);
   y += 22 * scale;
 
+  if (input.judgment) {
+    const judgeSize = 46 * scale;
+    const judgeText = `${input.judgment.score}/100  ·  ${input.judgment.badge}`;
+    const fitted = fitSize(ctx, judgeText, FONT_BOLD, judgeSize, maxWidth - judgeSize * 1.6);
+    const pillHeight = fitted * 1.7;
+    commands.push({
+      text: judgeText,
+      font: fontString(FONT_BOLD, fitted),
+      color: "#ffffff",
+      x: 0,
+      y: y + pillHeight / 2 + fitted * 0.35,
+      center: true,
+      pill: { fill: ACCENT, top: y, height: pillHeight, padX: fitted * 0.8 },
+    });
+    y += pillHeight + 12 * scale;
+    if (input.judgment.topPercent) {
+      addCentered(
+        `Top ${input.judgment.topPercent}% of players today`,
+        FONT_REGULAR,
+        34 * scale,
+        BLUE
+      );
+    }
+    y += 10 * scale;
+  }
+
   const spacedWord = input.word.toUpperCase().split("").join(" ");
   addCentered(spacedWord, FONT_BOLD, 112 * scale, INK);
   y += 6 * scale;
@@ -209,6 +244,23 @@ const buildLayout = (
       });
       y += lineSize * 0.08;
     });
+
+  if (input.judgment) {
+    y += 18 * scale;
+    const verdictSize = 40 * scale;
+    ctx.font = fontString(FONT_REGULAR, verdictSize);
+    wrapText(ctx, `“${input.judgment.verdict}”`, maxWidth).forEach((row) => {
+      commands.push({
+        text: row,
+        font: fontString(FONT_REGULAR, verdictSize),
+        color: INK,
+        x: 0,
+        y: y + verdictSize * 0.95,
+        center: true,
+      });
+      y += verdictSize * 1.25;
+    });
+  }
 
   return { commands, height: y, blockWidth };
 };
@@ -347,6 +399,19 @@ export const drawShareCard = (
   ctx.textBaseline = "alphabetic";
   layout.commands.forEach((cmd) => {
     ctx.font = cmd.font;
+    if (cmd.pill) {
+      const pillWidth = ctx.measureText(cmd.text).width + cmd.pill.padX * 2;
+      ctx.fillStyle = cmd.pill.fill;
+      roundedRect(
+        ctx,
+        centerX - pillWidth / 2,
+        top + cmd.pill.top,
+        pillWidth,
+        cmd.pill.height,
+        cmd.pill.height / 2
+      );
+      ctx.fill();
+    }
     ctx.fillStyle = cmd.color;
     ctx.textAlign = cmd.center ? "center" : "left";
     ctx.fillText(cmd.text, cmd.center ? centerX : blockLeft + cmd.x, top + cmd.y);

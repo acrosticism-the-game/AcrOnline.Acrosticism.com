@@ -9,6 +9,7 @@ import {
   loadDailyList,
 } from "./dailyLists";
 import { containsProfanity } from "./profanity";
+import { getTopPercent, requestJudgment, type JudgeResult } from "./dailyJudge";
 import {
   buildShareText,
   isEmbedded,
@@ -34,6 +35,7 @@ type DailyRecord = {
   lines: string[];
   submitted: boolean;
   filtered?: boolean;
+  judgment?: JudgeResult;
 };
 
 type DailyChallengeProps = {
@@ -178,6 +180,8 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
   const [words, setWords] = useState<string[]>([]);
   const [themes, setThemes] = useState<string[]>([]);
   const [listsLoaded, setListsLoaded] = useState(false);
+  const [judging, setJudging] = useState(false);
+  const [judgeError, setJudgeError] = useState(false);
 
   // Load today's word and theme lists from the daily challenge sheet
   useEffect(() => {
@@ -247,6 +251,13 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
   const submittedRecord = record && record.submitted ? record : null;
   useEffect(() => {
     if (!submittedRecord) return;
+    if (judging) {
+      // Wait for the judge so the score and badge can go on the image
+      setCardBlob(null);
+      setCardUrl("");
+      setCardFailed(false);
+      return;
+    }
     let cancelled = false;
     let url = "";
     renderShareCard({
@@ -254,6 +265,14 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       theme: submittedRecord.theme,
       word: submittedRecord.word,
       lines: submittedRecord.lines,
+      judgment: submittedRecord.judgment
+        ? {
+          score: submittedRecord.judgment.score,
+          badge: submittedRecord.judgment.badge,
+          verdict: submittedRecord.judgment.verdict,
+          topPercent: getTopPercent(submittedRecord.judgment),
+        }
+        : undefined,
       streak: streakCount,
     })
       .then((blob) => {
@@ -269,7 +288,7 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [submittedRecord, number, streakCount]);
+  }, [submittedRecord, number, streakCount, judging]);
 
   const secondsLeft = record
     ? Math.max(
@@ -302,6 +321,24 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
     });
   };
 
+  // Asks the AI judge for a verdict and keeps it with today's record
+  const getJudgment = async (target: DailyRecord) => {
+    setJudging(true);
+    setJudgeError(false);
+    const result = await requestJudgment({
+      challengeNumber: number,
+      word: target.word,
+      theme: target.theme,
+      lines: target.lines,
+    });
+    if (result && result.saved) {
+      setRecord((prev) => (prev && prev.submitted ? { ...prev, judgment: result } : prev));
+    } else {
+      setJudgeError(true);
+    }
+    setJudging(false);
+  };
+
   const submit = () => {
     if (!record || record.submitted) return;
     const timedOut = Date.now() - record.startedAt >= TIMER_SECONDS * 1000;
@@ -323,7 +360,9 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
 
     setMessage("");
     setStreak(recordDailyPlay(today));
-    setRecord({ ...record, lines, submitted: true, filtered: anyFlagged });
+    const finished = { ...record, lines, submitted: true, filtered: anyFlagged };
+    setRecord(finished);
+    void getJudgment(finished);
   };
 
   const hasAnyLine = !!record && record.lines.some((line) => (line || "").trim().length > 1);
@@ -334,6 +373,14 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       theme: record.theme,
       word: record.word,
       lines: record.lines,
+      judgment: record.judgment
+        ? {
+          score: record.judgment.score,
+          badge: record.judgment.badge,
+          verdict: record.judgment.verdict,
+          topPercent: getTopPercent(record.judgment),
+        }
+        : undefined,
       streak: streakCount,
     })
     : "";
@@ -378,11 +425,11 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         <Header />
         <h1 style={headingStyle}>Get Ready!</h1>
         <p
-  style={{
-    fontSize: "1.5rem",
-    fontWeight: "bold",
-    marginBottom: "8px",
-    textShadow: `
+          style={{
+            fontSize: "1.5rem",
+            fontWeight: "bold",
+            marginBottom: "8px",
+            textShadow: `
       2px 0 0 #192045,
       1.4px 1.4px 0 #192045,
       0 2px 0 #192045,
@@ -392,15 +439,15 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       0 -2px 0 #192045,
       1.4px -1.4px 0 #192045
     `,
-  }}
->
+          }}
+        >
           {`Daily Challenge No. ${number}`}
         </p>
-       <p
-  style={{
-    fontSize: "1.2rem",
-    marginBottom: "32px",
-    textShadow: `
+        <p
+          style={{
+            fontSize: "1.2rem",
+            marginBottom: "32px",
+            textShadow: `
       2px 0 0 #192045,
       1.4px 1.4px 0 #192045,
       0 2px 0 #192045,
@@ -410,17 +457,17 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       0 -2px 0 #192045,
       1.4px -1.4px 0 #192045
     `,
-  }}
->
+          }}
+        >
           {formatDateLabel(today)}
         </p>
         {streakCount > 0 && (
-  <p
-    style={{
-      fontSize: "1.1rem",
-      marginBottom: "12px",
-      fontWeight: "bold",
-      textShadow: `
+          <p
+            style={{
+              fontSize: "1.1rem",
+              marginBottom: "12px",
+              fontWeight: "bold",
+              textShadow: `
         2px 0 0 #192045,
         1.4px 1.4px 0 #192045,
         0 2px 0 #192045,
@@ -430,17 +477,17 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         0 -2px 0 #192045,
         1.4px -1.4px 0 #192045
       `,
-    }}
-  >
-    {`Day streak: ${streakCount}. Play today to keep it going!`}
-  </p>
-)}
+            }}
+          >
+            {`Day streak: ${streakCount}. Play today to keep it going!`}
+          </p>
+        )}
         <p
-  style={{
-    fontSize: "1.2rem",
-    marginBottom: "4px",
-    fontWeight: "bold",
-    textShadow: `
+          style={{
+            fontSize: "1.2rem",
+            marginBottom: "4px",
+            fontWeight: "bold",
+            textShadow: `
       2px 0 0 #192045,
       1.4px 1.4px 0 #192045,
       0 2px 0 #192045,
@@ -450,15 +497,15 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       0 -2px 0 #192045,
       1.4px -1.4px 0 #192045
     `,
-  }}
->
+          }}
+        >
           The theme is hidden until you are ready to acrosticize.
         </p>
         <p
-  style={{
-    fontSize: "1rem",
-    marginBottom: "28px",
-    textShadow: `
+          style={{
+            fontSize: "1rem",
+            marginBottom: "28px",
+            textShadow: `
       2px 0 0 #192045,
       1.4px 1.4px 0 #192045,
       0 2px 0 #192045,
@@ -468,10 +515,10 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       0 -2px 0 #192045,
       1.4px -1.4px 0 #192045
     `,
-  }}
->
-  Click the button below. You will have 2 minutes to write your backronym.
-</p>
+          }}
+        >
+          Click the button below. You will have 2 minutes to write your backronym.
+        </p>
 
         <div
           style={{
@@ -520,16 +567,16 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       <div style={pageStyle}>
         <Header />
         <h2
-  style={{
-    fontFamily: "Bangers, sans-serif",
-    fontWeight: 400,
-    fontSize: "clamp(28px, 6vw, 40px)",
-    letterSpacing: "0.03em",
-    lineHeight: 1.1,
-    marginTop: "0",
-    marginBottom: "16px",
-    color: "#fff3d6",
-    textShadow: `
+          style={{
+            fontFamily: "Bangers, sans-serif",
+            fontWeight: 400,
+            fontSize: "clamp(28px, 6vw, 40px)",
+            letterSpacing: "0.03em",
+            lineHeight: 1.1,
+            marginTop: "0",
+            marginBottom: "16px",
+            color: "#fff3d6",
+            textShadow: `
       2px 0 0 #192045,
       1.4px 1.4px 0 #192045,
       0 2px 0 #192045,
@@ -539,10 +586,10 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
       0 -2px 0 #192045,
       1.4px -1.4px 0 #192045
     `,
-  }}
->
-  {`Daily Challenge No. ${number}`}
-</h2>
+          }}
+        >
+          {`Daily Challenge No. ${number}`}
+        </h2>
 
         <div
           style={{
@@ -651,6 +698,55 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
           {`Day streak: ${streakCount}`}
           {streak.best > streakCount ? ` (best: ${streak.best})` : ""}
         </p>
+      )}
+
+      {judging && (
+        <p style={{ fontSize: "1.1rem", marginBottom: "20px", textShadow: smallOutline }}>
+          The judge is reading your backronym...
+        </p>
+      )}
+
+      {record.judgment && (
+        <div
+          style={{
+            background: blueToPink,
+            color: "#000000",
+            borderRadius: "8px",
+            padding: "16px",
+            marginBottom: "20px",
+            textShadow: "none",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: "Bangers, sans-serif",
+              fontSize: "2.4rem",
+              letterSpacing: "0.03em",
+              lineHeight: 1.1,
+              color: pinkToBlue,
+            }}
+          >
+            {`${record.judgment.score}/100`}
+          </div>
+          <div style={{ fontWeight: "bold", fontSize: "1.3rem", marginTop: "4px" }}>
+            {record.judgment.badge}
+          </div>
+          <div style={{ fontSize: "1rem", marginTop: "8px" }}>{record.judgment.verdict}</div>
+          {record.judgment.rank && record.judgment.rank.total >= 5 && (
+            <div style={{ fontSize: "0.9rem", fontWeight: "bold", marginTop: "10px" }}>
+              {`Top ${record.judgment.rank.top_percent}% of ${record.judgment.rank.total} players today`}
+            </div>
+          )}
+        </div>
+      )}
+
+      {!record.judgment && !judging && (
+        <button
+          onClick={() => void getJudgment(record)}
+          style={{ ...bigButtonStyle, background: blueToPink }}
+        >
+          {judgeError ? "The judge is on a break. Try again" : "Get my AI verdict"}
+        </button>
       )}
 
       {!cardFailed && (

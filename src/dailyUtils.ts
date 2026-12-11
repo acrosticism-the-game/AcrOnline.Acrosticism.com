@@ -126,12 +126,22 @@ export const buildShareText = (args: {
   word: string;
   lines: string[];
   streak?: number;
+  judgment?: { score: number; badge: string; verdict: string; topPercent?: number | null };
 }): string => {
-  const { number, theme, word, lines, streak } = args;
+  const { number, theme, word, lines, streak, judgment } = args;
   const header =
     streak && streak >= 2
       ? `Acrosticize THIS! No. ${number} · ${streak} day streak`
       : `Acrosticize THIS! No. ${number}`;
+  const judgeLines = judgment
+    ? [
+        "",
+        `AI Judge: ${judgment.score}/100 · ${judgment.badge}`,
+        `“${judgment.verdict}”`,
+        ...(judgment.topPercent ? [`Top ${judgment.topPercent}% of players today`] : []),
+      ]
+    : [];
+
   const body = word
     .split("")
     .map((letter, i) => (lines[i] || "").trim() || `${letter.toUpperCase()}...`)
@@ -143,6 +153,7 @@ export const buildShareText = (args: {
     `Word: ${word.toUpperCase()}`,
     "",
     body,
+    ...judgeLines,
     "",
     "Think you’ve got what it takes?",
     `Acrosticize THIS at ${DAILY_SHARE_URL}`,
