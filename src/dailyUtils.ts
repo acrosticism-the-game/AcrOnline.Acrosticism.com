@@ -136,7 +136,7 @@ export const buildShareText = (args: {
   const judgeLines = judgment
     ? [
         "",
-        `AI Judge: ${judgment.score}/100 · ${judgment.badge}`,
+        `${judgment.score}/100 · ${judgment.badge}`,
         `“${judgment.verdict}”`,
         ...(judgment.topPercent ? [`Top ${judgment.topPercent}% of players today`] : []),
       ]

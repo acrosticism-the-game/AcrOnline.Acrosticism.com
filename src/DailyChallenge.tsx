@@ -684,7 +684,9 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
     );
   }
 
-  // Screen 3: done and share
+    // Screen 3: done and share
+  const topPercent = getTopPercent(record.judgment);
+
   return (
     <div style={pageStyle}>
       <Header compact />
@@ -698,55 +700,6 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
           {`Day streak: ${streakCount}`}
           {streak.best > streakCount ? ` (best: ${streak.best})` : ""}
         </p>
-      )}
-
-      {judging && (
-        <p style={{ fontSize: "1.1rem", marginBottom: "20px", textShadow: smallOutline }}>
-          The judge is reading your backronym...
-        </p>
-      )}
-
-      {record.judgment && (
-        <div
-          style={{
-            background: blueToPink,
-            color: "#000000",
-            borderRadius: "8px",
-            padding: "16px",
-            marginBottom: "20px",
-            textShadow: "none",
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "Bangers, sans-serif",
-              fontSize: "2.4rem",
-              letterSpacing: "0.03em",
-              lineHeight: 1.1,
-              color: pinkToBlue,
-            }}
-          >
-            {`${record.judgment.score}/100`}
-          </div>
-          <div style={{ fontWeight: "bold", fontSize: "1.3rem", marginTop: "4px" }}>
-            {record.judgment.badge}
-          </div>
-          <div style={{ fontSize: "1rem", marginTop: "8px" }}>{record.judgment.verdict}</div>
-          {record.judgment.rank && record.judgment.rank.total >= 5 && (
-            <div style={{ fontSize: "0.9rem", fontWeight: "bold", marginTop: "10px" }}>
-              {`Top ${record.judgment.rank.top_percent}% of ${record.judgment.rank.total} players today`}
-            </div>
-          )}
-        </div>
-      )}
-
-      {!record.judgment && !judging && (
-        <button
-          onClick={() => void getJudgment(record)}
-          style={{ ...bigButtonStyle, background: blueToPink }}
-        >
-          {judgeError ? "The judge is on a break. Try again" : "Get my AI verdict"}
-        </button>
       )}
 
       {!cardFailed && (
@@ -810,7 +763,66 @@ export default function DailyChallenge({ onBack, onPlayMore }: DailyChallengePro
         />
       )}
 
+      {judging && (
+        <p style={{ fontSize: "1.1rem", marginBottom: "20px", textShadow: smallOutline }}>
+          The judge is reading your backronym...
+        </p>
+      )}
 
+      {record.judgment && (
+        <div style={{ marginBottom: "20px" }}>
+          <div
+            style={{
+              fontFamily: "Bangers, sans-serif",
+              fontWeight: 400,
+              fontSize: "1.35rem",
+              letterSpacing: "0.03em",
+              lineHeight: 1.3,
+              marginBottom: "12px",
+              textShadow: smallOutline,
+            }}
+          >
+            {record.judgment.verdict}
+          </div>
+          <div
+            style={{
+              display: "inline-block",
+              maxWidth: "100%",
+              boxSizing: "border-box",
+              background: pinkToBlue,
+              color: "#000000",
+              fontWeight: "bold",
+              fontSize: "1.3rem",
+              padding: "8px 22px",
+              borderRadius: "30px",
+              textShadow: "none",
+            }}
+          >
+            {`${record.judgment.score}/100 · ${record.judgment.badge}`}
+          </div>
+          {topPercent !== null && (
+            <div
+              style={{
+                fontSize: "0.95rem",
+                fontWeight: "bold",
+                marginTop: "8px",
+                textShadow: smallOutline,
+              }}
+            >
+              {`Top ${topPercent}% of players today`}
+            </div>
+          )}
+        </div>
+      )}
+
+      {!record.judgment && !judging && (
+        <button
+          onClick={() => void getJudgment(record)}
+          style={{ ...bigButtonStyle, background: blueToPink }}
+        >
+          {judgeError ? "The judge is on a break. Try again" : "Get my AI verdict"}
+        </button>
+      )}
 
       {cardUrl ? (
         <img
